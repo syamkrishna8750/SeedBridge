@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Idea · Seedbridge</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter (professional, clean) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #e6ecf5 0%, #d0d9e8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* soft light overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.3) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        /* main card – transparent, frosted glass */
+        .form-card {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 40px;
+            box-shadow: 0 35px 65px -20px rgba(0, 20, 40, 0.3);
+            padding: 2.5rem 2.5rem;
+            animation: fadeIn 0.5s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* header area */
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(6px);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-size: 2.2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 18px -12px rgba(0,0,0,0.2);
+        }
+
+        .header-text h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.1rem;
+        }
+
+        .header-text .sub {
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* form elements */
+        .idea-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1.2rem 0.3rem 1rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .form-label i {
+            color: #2563eb;
+            font-size: 0.8rem;
+        }
+
+        .required::after {
+            content: "*";
+            color: #dc2626;
+            margin-left: 4px;
+            font-weight: 600;
+        }
+
+        /* input & textarea – transparent style */
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #2563eb;
+            font-size: 1rem;
+            z-index: 2;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem 0.9rem 3rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #0f172a;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: rgba(30, 41, 59, 0.6);
+            font-weight: 400;
+        }
+
+        /* textarea specific */
+        textarea.form-input {
+            padding: 1rem 1.2rem;
+            min-height: 120px;
+            resize: vertical;
+            border-radius: 30px;
+        }
+
+        /* character count */
+        .char-count {
+            font-size: 0.75rem;
+            color: #334155;
+            margin-top: 0.3rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(2px);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            width: fit-content;
+            align-self: flex-end;
+        }
+
+        .char-count i {
+            color: #2563eb;
+            font-size: 0.7rem;
+        }
+
+        .char-count span {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        /* submit button */
+        .btn-submit {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 12px 22px -10px #2563eb;
+            margin-top: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 28px -10px #1d4ed8;
+        }
+
+        .btn-submit i {
+            font-size: 1.1rem;
+        }
+
+        /* success message (toast style) */
+        .success-toast {
+            background: rgba(16, 185, 129, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            box-shadow: 0 15px 25px -10px rgba(16,185,129,0.5);
+            border: 1px solid rgba(255,255,255,0.4);
+            margin-bottom: 1.8rem;
+            width: fit-content;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-toast i {
+            font-size: 1rem;
+        }
+
+        /* footer link */
+        .form-footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 1.8rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(6px);
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.2s;
+        }
+
+        .back-link i {
+            color: #2563eb;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.6);
+            transform: translateX(-3px);
+        }
+
+        /* hide/show utility */
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 500px) {
+            .form-card { padding: 1.8rem; }
+            .header-text h2 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <!-- header -->
+        <div class="form-header">
+            <div class="header-icon">
+                <i class="fa-regular fa-lightbulb"></i>
+            </div>
+            <div class="header-text">
+                <h2>Add idea</h2>
+                <div class="sub">
+                    <i class="fa-solid fa-circle"></i>
+                    Capture your thought
+                </div>
+            </div>
+        </div>
+
+        <!-- success message (hidden by default) -->
+        <div id="successMessage" class="success-toast hidden">
+            <i class="fa-regular fa-check-circle"></i> Idea added successfully
+        </div>
+
+        <!-- form – with transparent inputs -->
+        <form id="ideaForm" action="/myapp/addideapost/" method="post" class="idea-form">
+            <!-- idea title field -->
+            <div class="form-group">
+                <label for="idea" class="form-label">
+                    <i class="fa-regular fa-pen"></i> Idea title <span class="required"></span>
+                </label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-lightbulb input-icon"></i>
+                    <input
+                        type="text"
+                        id="idea"
+                        name="idea"
+                        class="form-input"
+                        placeholder="e.g., Sustainable packaging concept"
+                        required
+                        maxlength="100"
+                    >
+                </div>
+                <div class="char-count">
+                    <i class="fa-regular fa-text"></i>
+                    <span id="ideaCount">0</span>/100
+                </div>
+            </div>
+
+            <!-- details field -->
+            <div class="form-group">
+                <label for="details" class="form-label">
+                    <i class="fa-regular fa-align-left"></i> Details <span class="required"></span>
+                </label>
+                <textarea
+                    id="details"
+                    name="details"
+                    class="form-input"
+                    placeholder="Describe your idea – what makes it unique, how it works, the problem it solves..."
+                    required
+                    maxlength="500"
+                    rows="5"
+                ></textarea>
+                <div class="char-count">
+                    <i class="fa-regular fa-text"></i>
+                    <span id="detailsCount">0</span>/500
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fa-regular fa-cloud-upload"></i> Add idea
+            </button>
+        </form>
+
+        <!-- footer back link -->
+        <div class="form-footer">
+            <a href="/myapp/viewideas/" class="back-link">
+                <i class="fa-regular fa-arrow-left"></i> Back to ideas
+            </a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const ideaInput = document.getElementById('idea');
+            const ideaCount = document.getElementById('ideaCount');
+            const detailsInput = document.getElementById('details');
+            const detailsCount = document.getElementById('detailsCount');
+            const form = document.getElementById('ideaForm');
+            const successMsg = document.getElementById('successMessage');
+
+            // live character counters
+            ideaInput.addEventListener('input', function() {
+                ideaCount.textContent = this.value.length;
+            });
+
+            detailsInput.addEventListener('input', function() {
+                detailsCount.textContent = this.value.length;
+                // auto-grow (gentle)
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            // form submission simulation (for demo) + actual POST will work
+            form.addEventListener('submit', function(e) {
+                // If you want to test the visual success without actual POST,
+                // you can prevent default for demo – remove this when integrating.
+                // For real functionality, comment or delete the next line.
+                // e.preventDefault();  // <-- remove this line in production
+
+                // Perform quick validation
+                if (!ideaInput.value.trim() || !detailsInput.value.trim()) {
+                    alert('Please fill in both fields.');
+                    e.preventDefault();
+                    return;
+                }
+
+                // Show success toast (only if we are NOT preventing default, but we want demo to see it)
+                // For demo, we'll simulate success (if e.preventDefault is active, otherwise it will reload)
+                // We'll just show it and then let the form submit naturally.
+                successMsg.classList.remove('hidden');
+
+                // hide after 3 seconds, but form will likely submit/refresh.
+                // If you want demo without actual submit, uncomment preventDefault and keep this.
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 3000);
+
+                // If you are testing with actual backend, the page will reload and you may not see the toast.
+                // For a pure front-end demo, uncomment e.preventDefault() and counters reset.
+            });
+
+            // optional: prevent accidental exit if form has content (gentle)
+            window.addEventListener('beforeunload', function(e) {
+                if (ideaInput.value.trim() || detailsInput.value.trim()) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

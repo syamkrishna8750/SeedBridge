@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeedBridge | Investor Offers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+margin:0;
+padding:40px;
+background-image:linear-gradient(rgba(15,23,42,0.92),rgba(15,23,42,0.92)),
+url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2070');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:#e2e8f0;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.header{
+margin-bottom:30px;
+}
+
+h2{
+font-size:32px;
+font-weight:700;
+margin:0;
+}
+
+.subtitle{
+color:#94a3b8;
+font-size:14px;
+margin-top:5px;
+}
+
+.glass-card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:20px;
+overflow:hidden;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+text-align:left;
+padding:18px;
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase;
+color:#94a3b8;
+background:rgba(255,255,255,0.05);
+}
+
+td{
+padding:18px;
+border-top:1px solid rgba(255,255,255,0.05);
+font-size:14px;
+}
+
+tr:hover{
+background:rgba(255,255,255,0.04);
+}
+
+/* buttons */
+
+.btn{
+padding:7px 14px;
+border-radius:8px;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+margin-right:5px;
+}
+
+.view-btn{
+background:#334155;
+color:white;
+}
+
+.view-btn:hover{
+background:#475569;
+}
+
+/* Accept Reject Buttons */
+
+.accept-btn{
+background:#22c55e;
+color:white;
+padding:7px 16px;
+border-radius:8px;
+font-size:12px;
+font-weight:600;
+text-decoration:none;
+margin-right:6px;
+display:inline-flex;
+align-items:center;
+gap:5px;
+transition:0.3s;
+}
+
+.accept-btn:hover{
+background:#16a34a;
+transform:translateY(-1px);
+}
+
+.reject-btn{
+background:#ef4444;
+color:white;
+padding:7px 16px;
+border-radius:8px;
+font-size:12px;
+font-weight:600;
+text-decoration:none;
+display:inline-flex;
+align-items:center;
+gap:5px;
+transition:0.3s;
+}
+
+.reject-btn:hover{
+background:#dc2626;
+transform:translateY(-1px);
+}
+
+/* status badge */
+
+.status-badge{
+background:#3b82f6;
+color:white;
+padding:6px 14px;
+border-radius:8px;
+font-size:12px;
+font-weight:600;
+text-transform:capitalize;
+}
+
+/* back button */
+
+.back-container{
+text-align:center;
+margin-top:30px;
+}
+
+.back-btn{
+background:#3b82f6;
+color:white;
+padding:10px 22px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+.back-btn:hover{
+background:#2563eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h2>Investor Offers</h2>
+<p class="subtitle">Review and respond to funding offers from investors.</p>
+</div>
+
+<div class="glass-card">
+
+<table>
+
+<thead>
+<tr>
+<th>SL No</th>
+<th>Investor</th>
+<th>Title</th>
+<th>Details</th>
+<th>Proposal</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ i.INVESTOR.name }}</td>
+
+<td>{{ i.title }}</td>
+
+<td>{{ i.details }}</td>
+
+<td>
+<a href="{{ i.proposal.url }}" target="_blank" class="btn view-btn">
+<i class="fa fa-file-pdf"></i> View
+</a>
+</td>
+
+<td>{{ i.date }}</td>
+
+<td>
+
+{% if i.status == 'pending' %}
+
+<a href="/myapp/acceptoffer_request/{{ i.id }}" class="accept-btn">
+<i class="fa fa-check"></i> Accept
+</a>
+
+<a href="/myapp/rejectoffer_request/{{ i.id }}" class="reject-btn">
+<i class="fa fa-times"></i> Reject
+</a>
+
+{% else %}
+
+<span class="status-badge">
+{{ i.status }}
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="7" style="text-align:center;padding:40px;color:#94a3b8;">
+No investor offers available.
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="back-container">
+<a href="javascript:history.back()" class="back-btn">
+<i class="fa fa-arrow-left"></i> Back
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

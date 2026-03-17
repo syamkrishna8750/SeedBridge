@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration | Seedbridge</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:40px;
+
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+url("https://images.unsplash.com/photo-1556761175-b413da4baf72");
+
+background-size:cover;
+background-position:center;
+}
+
+/* GLASS CARD */
+
+.registration-card{
+
+width:100%;
+max-width:520px;
+
+padding:35px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
+
+border:1px solid rgba(255,255,255,0.25);
+
+box-shadow:0 25px 60px rgba(0,0,0,0.35);
+
+color:white;
+}
+
+/* HEADER */
+
+.card-header{
+margin-bottom:25px;
+text-align:center;
+}
+
+.card-header h2{
+font-size:26px;
+font-weight:700;
+color:#fff;
+}
+
+.card-header p{
+font-size:14px;
+color:#e2e8f0;
+margin-top:5px;
+}
+
+/* FORM */
+
+.form-group{
+margin-bottom:16px;
+}
+
+.row{
+display:flex;
+gap:15px;
+}
+
+.row .form-group{
+flex:1;
+}
+
+label{
+font-size:13px;
+font-weight:600;
+margin-bottom:6px;
+display:block;
+color:#f1f5f9;
+}
+
+/* INPUT */
+
+input,select{
+
+width:100%;
+padding:11px;
+
+border-radius:8px;
+
+border:1px solid rgba(255,255,255,0.4);
+
+font-size:14px;
+
+background:rgba(255,255,255,0.25);
+
+color:#fff;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+input:focus,select:focus{
+outline:none;
+border-color:#60a5fa;
+background:rgba(255,255,255,0.35);
+}
+
+/* ERRORS */
+
+.error{
+color:#fecaca;
+font-size:12px;
+margin-top:4px;
+}
+
+.success{
+color:#bbf7d0;
+font-size:13px;
+margin-bottom:10px;
+}
+
+/* BUTTON */
+
+.register-btn{
+
+width:100%;
+padding:13px;
+
+border:none;
+
+border-radius:10px;
+
+background:linear-gradient(135deg,#3b82f6,#2563eb);
+
+color:#fff;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+margin-top:10px;
+}
+
+.register-btn:hover{
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+/* PASSWORD */
+
+.password-strength{
+margin-top:4px;
+font-size:12px;
+color:#e5e7eb;
+}
+
+/* LOGIN */
+
+.login-section{
+text-align:center;
+margin-top:18px;
+font-size:14px;
+color:#e5e7eb;
+}
+
+.login-section a{
+color:#93c5fd;
+text-decoration:none;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="registration-card">
+
+<div class="card-header">
+<h2>Create Account</h2>
+<p>Join SeedBridge Startup Network</p>
+</div>
+
+<div id="successMessage" class="success"></div>
+
+<form method="POST" enctype="multipart/form-data" id="registrationForm">
+
+{% csrf_token %}
+
+<!-- NAME -->
+<div class="form-group">
+<label>Full Name *</label>
+<input type="text" name="name" id="name">
+<div class="error" id="nameError"></div>
+</div>
+
+<!-- DOB + GENDER -->
+
+<div class="row">
+
+<div class="form-group">
+<label>Date of Birth *</label>
+<input type="date" name="dob" id="dob">
+<div class="error" id="dobError"></div>
+</div>
+
+<div class="form-group">
+<label>Gender *</label>
+<select name="gender" id="gender">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+<div class="error" id="genderError"></div>
+</div>
+
+</div>
+
+<!-- PHONE EMAIL -->
+
+<div class="row">
+
+<div class="form-group">
+<label>Phone *</label>
+<input type="text" name="phone" id="phone">
+<div class="error" id="phoneError"></div>
+</div>
+
+<div class="form-group">
+<label>Email *</label>
+<input type="email" name="email" id="email">
+<div class="error" id="emailError"></div>
+</div>
+
+</div>
+
+<!-- PLACE POST -->
+
+<div class="row">
+
+<div class="form-group">
+<label>Place *</label>
+<input type="text" name="place" id="place">
+<div class="error" id="placeError"></div>
+</div>
+
+<div class="form-group">
+<label>Post *</label>
+<input type="text" name="post" id="post">
+<div class="error" id="postError"></div>
+</div>
+
+</div>
+
+<!-- PIN -->
+
+<div class="form-group">
+<label>Pin Code *</label>
+<input type="text" name="pin" id="pin">
+<div class="error" id="pinError"></div>
+</div>
+
+<!-- FILES -->
+
+<div class="row">
+
+<div class="form-group">
+<label>Profile Photo *</label>
+<input type="file" name="photo" id="photo">
+<div class="error" id="photoError"></div>
+</div>
+
+<div class="form-group">
+<label>ID Proof *</label>
+<input type="file" name="proof" id="proof">
+<div class="error" id="proofError"></div>
+</div>
+
+</div>
+
+<!-- USERNAME PASSWORD -->
+
+<div class="row">
+
+<div class="form-group">
+<label>Username *</label>
+<input type="text" name="username" id="username">
+<div class="error" id="usernameError"></div>
+</div>
+
+<div class="form-group">
+<label>Password *</label>
+<input type="password" name="password" id="password">
+<div class="password-strength" id="passwordStrength"></div>
+<div class="error" id="passwordError"></div>
+</div>
+
+</div>
+
+<!-- TERMS -->
+
+<div class="form-group">
+<input type="checkbox" id="terms">
+<label for="terms"> I agree to Terms</label>
+<div class="error" id="termsError"></div>
+</div>
+
+<button type="submit" class="register-btn">
+Create Account
+</button>
+
+</form>
+
+<div class="login-section">
+Already have account? <a href="/myapp/login_get/">Login</a>
+</div>
+
+</div>
+
+
+<script>
+
+/* FORM VALIDATION */
+
+const form=document.getElementById("registrationForm");
+
+form.addEventListener("submit",function(e){
+
+let valid=true;
+
+function error(id,msg){
+document.getElementById(id).innerText=msg;
+valid=false;
+}
+
+function clear(){
+document.querySelectorAll(".error").forEach(el=>el.innerText="");
+}
+
+clear();
+
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let email=document.getElementById("email").value.trim();
+let pin=document.getElementById("pin").value.trim();
+let password=document.getElementById("password").value.trim();
+
+if(name.length<3)
+error("nameError","Enter valid name");
+
+if(!/^[0-9]{10}$/.test(phone))
+error("phoneError","Phone must be 10 digits");
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+error("emailError","Invalid email");
+
+if(!/^[0-9]{6}$/.test(pin))
+error("pinError","PIN must be 6 digits");
+
+if(password.length<8)
+error("passwordError","Password must be at least 8 characters");
+
+if(!document.getElementById("terms").checked)
+error("termsError","Accept terms");
+
+let photo=document.getElementById("photo").files[0];
+let proof=document.getElementById("proof").files[0];
+
+if(!photo)
+error("photoError","Upload photo");
+
+if(!proof)
+error("proofError","Upload ID proof");
+
+if(!valid)
+e.preventDefault();
+
+});
+
+/* PASSWORD STRENGTH */
+
+document.getElementById("password").addEventListener("input",function(){
+
+let p=this.value;
+let strength=0;
+
+if(p.length>=8) strength++;
+if(/[A-Z]/.test(p)) strength++;
+if(/[a-z]/.test(p)) strength++;
+if(/[0-9]/.test(p)) strength++;
+if(/[^A-Za-z0-9]/.test(p)) strength++;
+
+let text="Weak";
+
+if(strength>=4) text="Strong";
+else if(strength>=3) text="Medium";
+
+document.getElementById("passwordStrength").innerText="Strength: "+text;
+
+});
+
+</script>
+
+</body>
+</html>
+

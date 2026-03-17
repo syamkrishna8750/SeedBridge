@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SeedBridge | Startup Directory</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Inter',sans-serif;
+
+background-image:linear-gradient(rgba(15,23,42,0.9),rgba(15,23,42,0.9)),
+url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');
+
+background-size:cover;
+background-attachment:fixed;
+background-position:center;
+}
+
+.heading-font{
+font-family:'Outfit',sans-serif;
+}
+
+.glass-card{
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.2);
+transition:all 0.3s;
+}
+
+.glass-card:hover{
+transform:translateY(-5px);
+box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);
+}
+
+</style>
+</head>
+
+
+<body class="min-h-screen text-slate-200">
+
+<nav class="bg-white/10 backdrop-blur-xl border-b border-white/10 px-8 py-4">
+
+<div class="max-w-7xl mx-auto flex justify-between items-center">
+
+<div class="flex items-center space-x-2">
+
+<div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+<span class="text-white font-bold text-xl">S</span>
+</div>
+
+<h1 class="heading-font text-2xl font-bold text-white">
+SeedBridge
+<span class="text-blue-400 text-sm">Startup Network</span>
+</h1>
+
+</div>
+
+</div>
+</nav>
+
+
+<main class="max-w-7xl mx-auto px-6 py-16">
+
+<div class="mb-16">
+
+<h2 class="heading-font text-5xl font-bold text-white mb-4">
+Registered Startups
+</h2>
+
+<p class="text-slate-400 text-lg">
+Total Startup Profiles :
+<span class="text-blue-400 font-bold">
+{{ data|length }}
+</span>
+</p>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+
+{% for i in data %}
+
+<div class="glass-card rounded-[2rem] overflow-hidden p-8 text-slate-800">
+
+<div class="flex flex-col items-center text-center">
+
+<img src="{{ i.photo.url }}" class="w-28 h-28 object-cover rounded-2xl mb-4 shadow-lg">
+
+<h3 class="heading-font text-2xl font-bold">
+{{ i.name }}
+</h3>
+
+<p class="text-sm text-slate-500 mb-4">
+Startup Founder
+</p>
+
+</div>
+
+
+<div class="space-y-3 text-sm mt-6">
+
+<p><strong>Email:</strong> {{ i.email }}</p>
+
+<p><strong>Phone:</strong> {{ i.phone }}</p>
+
+<p><strong>Location:</strong> {{ i.place }}</p>
+
+
+
+</div>
+
+
+<div class="mt-6 pt-4 border-t">
+
+<a href="{{ i.proof.url }}" class="text-blue-600 text-xs font-bold hover:underline">
+
+View Verification Proof
+
+</a>
+
+</div>
+
+
+<div class="mt-6 pt-4 border-t">
+
+<a href="/myapp/viewoffer/{{ i.id }}" class="text-blue-600 text-xs font-bold hover:underline">
+
+Offers
+</a>
+
+</div>
+
+
+</div>
+
+{% empty %}
+
+<div class="col-span-full text-center py-20">
+
+<p class="text-slate-500 text-lg">
+
+No startup profiles available.
+
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</main>
+
+
+<footer class="text-center text-slate-500 py-8">
+
+© 2026 SeedBridge Startup Network
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investor Registration</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#eef4ff;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+width:950px;
+height:700px;
+display:flex;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* LEFT IMAGE */
+
+.left{
+width:50%;
+background:url("https://images.unsplash.com/photo-1554224155-6726b3ff858f") center/cover no-repeat;
+}
+
+/* RIGHT FORM */
+
+.right{
+width:50%;
+padding:35px;
+
+background:rgba(15,23,42,0.65);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+
+border-left:1px solid rgba(255,255,255,0.2);
+color:white;
+
+overflow-y:auto;
+}
+
+.right h2{
+margin-bottom:20px;
+font-size:24px;
+text-align:center;
+}
+
+/* ROW LAYOUT */
+
+.row{
+display:flex;
+gap:15px;
+margin-bottom:14px;
+}
+
+.input-group{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.full{
+width:100%;
+margin-bottom:14px;
+}
+
+/* LABEL */
+
+label{
+font-size:13px;
+margin-bottom:4px;
+color:#e2e8f0;
+}
+
+/* INPUT */
+
+input, textarea{
+
+width:100%;
+padding:9px;
+border:none;
+border-bottom:1px solid rgba(255,255,255,0.4);
+
+background:transparent;
+color:white;
+
+outline:none;
+font-size:14px;
+}
+
+textarea{
+height:50px;
+resize:none;
+}
+
+/* FILE INPUT */
+
+.file{
+border:1px solid rgba(255,255,255,0.3);
+padding:6px;
+background:rgba(255,255,255,0.05);
+border-radius:4px;
+}
+
+/* PASSWORD */
+
+.password-box{
+position:relative;
+}
+
+.password-box i{
+position:absolute;
+right:10px;
+top:35px;
+cursor:pointer;
+color:#ddd;
+}
+
+/* BUTTON */
+
+button{
+margin-top:10px;
+padding:11px;
+width:100%;
+background:#eef4ff;
+border:none;
+cursor:pointer;
+font-weight:bold;
+border-radius:6px;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left"></div>
+
+<div class="right">
+
+<h2>Investor Registration</h2>
+
+<form action="/myapp/InvestorRegister/" method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<!-- FULL NAME -->
+
+<div class="input-group full">
+<label>Full Name</label>
+<input type="text" name="name" required
+pattern="[A-Za-z\s]+"
+title="Only letters allowed">
+</div>
+
+<!-- PHOTO + PROOF -->
+
+<div class="row">
+
+<div class="input-group">
+<label>Profile Photo</label>
+<input type="file" name="photo" class="file" accept="image/*" required>
+</div>
+
+<div class="input-group">
+<label>Identity Proof</label>
+<input type="file" name="proof" class="file" accept=".jpg,.jpeg,.png,.pdf" required>
+</div>
+
+</div>
+
+<!-- QUALIFICATION + INDUSTRY -->
+
+<div class="row">
+
+<div class="input-group">
+<label>Qualification</label>
+<input type="text" name="qualification" required>
+</div>
+
+<div class="input-group">
+<label>Industry Focus</label>
+<input type="text" name="industry" required>
+</div>
+
+</div>
+
+<!-- PHONE + PLACE -->
+
+<div class="row">
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="tel" name="phone"
+pattern="[0-9]{10}"
+title="Enter 10 digit phone number"
+required>
+</div>
+
+<div class="input-group">
+<label>Place / City</label>
+<input type="text" name="place" required>
+</div>
+
+</div>
+
+<!-- POST + PIN -->
+
+<div class="row">
+
+<div class="input-group">
+<label>Post Office</label>
+<input type="text" name="post" required>
+</div>
+
+<div class="input-group">
+<label>PIN Code</label>
+<input type="text" name="pin"
+pattern="[0-9]{6}"
+title="Enter 6 digit PIN code"
+required>
+</div>
+
+</div>
+
+<!-- DESCRIPTION -->
+
+<div class="input-group full">
+<label>Description</label>
+<textarea name="description"></textarea>
+</div>
+
+<!-- USERNAME + PASSWORD -->
+
+<div class="row">
+
+<div class="input-group">
+<label>Username</label>
+<input type="text" name="username" minlength="4" required>
+</div>
+
+<div class="input-group password-box">
+<label>Password</label>
+<input type="password" id="password" name="password"
+minlength="6"
+required>
+<i class="fas fa-eye" onclick="togglePassword()"></i>
+</div>
+
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+if(pass.type==="password"){
+pass.type="text";
+}else{
+pass.type="password";
+}
+
+}
+
+</script>
+
+</body>
+</html>
+

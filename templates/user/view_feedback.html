@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .table-wrapper {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #333;
+            font-size: 15px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Rating stars styling */
+        .rating {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .rating span {
+            margin-right: 5px;
+        }
+
+        /* Badge for rating */
+        .rating-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .rating-high {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .rating-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .rating-low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Date styling */
+        .date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* User and Investor name styling */
+        .name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .name i {
+            margin-right: 5px;
+            color: #667eea;
+        }
+
+        /* Feedback text styling */
+        .feedback-text {
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* Empty state styling */
+        .empty-state {
+            text-align: center;
+            padding: 50px 30px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            color: #667eea;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state small {
+            color: #999;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h2 {
+                font-size: 24px;
+            }
+
+            .table-wrapper {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2><i class="fas fa-comments" style="margin-right: 10px;"></i>Feedback Reviews</h2>
+            <p>View and manage all user feedback and ratings</p>
+        </div>
+
+        <div class="table-wrapper">
+            <form method="post">
+                {% csrf_token %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user" style="margin-right: 5px;"></i>User</th>
+                            <th><i class="fas fa-chart-line" style="margin-right: 5px;"></i>Investor</th>
+                            <th><i class="fas fa-comment" style="margin-right: 5px;"></i>Feedback</th>
+                            <th><i class="fas fa-star" style="margin-right: 5px;"></i>Rating</th>
+                            <th><i class="fas fa-calendar" style="margin-right: 5px;"></i>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>
+                                <div class="name">
+                                    <i class="fas fa-user-circle"></i>
+                                    {{ i.USER.name }}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="name">
+                                    <i class="fas fa-user-tie"></i>
+                                    {{ i.INVESTOR.name }}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="feedback-text">
+                                    <i class="fas fa-quote-left" style="color: #667eea; opacity: 0.5; margin-right: 5px;"></i>
+                                    {{ i.feedback }}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="rating">
+                                    {% with rating_value=i.rating|floatformat:0 %}
+                                        {% if i.rating >= 4 %}
+                                            <span class="rating-badge rating-high">
+                                                <i class="fas fa-star"></i> {{ i.rating }}/5
+                                            </span>
+                                        {% elif i.rating >= 3 %}
+                                            <span class="rating-badge rating-medium">
+                                                <i class="fas fa-star-half-alt"></i> {{ i.rating }}/5
+                                            </span>
+                                        {% else %}
+                                            <span class="rating-badge rating-low">
+                                                <i class="fas fa-star-half-alt"></i> {{ i.rating }}/5
+                                            </span>
+                                        {% endif %}
+                                    {% endwith %}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="date">
+                                    <i class="far fa-calendar-alt" style="margin-right: 5px; color: #667eea;"></i>
+                                    {{ i.date|date:"M d, Y" }}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <i class="fas fa-comment-slash"></i>
+                                    <p>No feedback available</p>
+                                    <small>Be the first to share your feedback!</small>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

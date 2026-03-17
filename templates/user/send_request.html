@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Send Investment Request</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 flex justify-center items-center min-h-screen">
+
+<div class="bg-white p-10 rounded-2xl shadow-xl w-full max-w-lg">
+
+<h2 class="text-2xl font-bold mb-6 text-center">Send Investment Request</h2>
+
+<form method="post" action="/myapp/send_requestpost/{{id}}" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="mb-4">
+<label class="block text-sm font-semibold mb-1">Title</label>
+<input type="text" name="title" required class="w-full border p-2 rounded-lg">
+</div>
+
+<div class="mb-4">
+<label class="block text-sm font-semibold mb-1">Details</label>
+<textarea name="details" rows="4" required class="w-full border p-2 rounded-lg"></textarea>
+</div>
+
+<div class="mb-6">
+<label class="block text-sm font-semibold mb-1">Proposal File</label>
+<input type="file" name="file" required class="w-full">
+</div>
+
+<button class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-500">
+Send Request
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

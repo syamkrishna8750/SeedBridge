@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorize Reset | seed bridge</title>
+<!--    <link rel="icon" href="/static/assets/uoc_logo.png" type="image/png">-->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #001a3d; overflow-x: hidden; }
+        input, button { border-radius: 0px !important; }
+        .otp-input { letter-spacing: 0.5em; text-align: center; font-size: 1.5rem; }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        .alert-toast { animation: slideInRight 0.3s ease-out, fadeOut 0.5s ease-in 4.5s forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="fixed top-8 right-8 z-50 space-y-3 w-80">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert-toast bg-white border-l-4 p-4 shadow-2xl flex items-start space-x-3
+                {% if message.tags == 'error' %} border-red-600 {% elif message.tags == 'warning' %} border-amber-500 {% else %} border-blue-800 {% endif %}">
+                <div class="flex-1">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Security Alert</p>
+                    <p class="text-xs font-bold text-slate-700 leading-tight">{{ message }}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-300 hover:text-slate-900">&times;</button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="max-w-md w-full">
+        <div class="bg-white shadow-2xl p-10 md:p-14 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-slate-100">
+                <div class="h-full bg-blue-600 w-2/3"></div>
+            </div>
+
+            <div class="mb-10">
+                <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tighter">Authorize Reset</h3>
+                <p class="text-[10px] font-bold text-blue-600 uppercase tracking-[0.2em] mt-2">Verification Code Dispatched</p>
+            </div>
+
+            <form action="/myapp/verify_otp_and_reset/" method="post" class="space-y-8">
+                {% csrf_token %}
+                <div class="space-y-2 group">
+                    <label class="block text-[10px] font-black uppercase text-slate-500 tracking-widest">Enter 6-Digit OTP</label>
+                    <input type="text" name="otp" required maxlength="6" placeholder="000000"
+                        class="otp-input w-full border-b-2 border-slate-200 py-3 bg-transparent font-extrabold text-slate-900 outline-none focus:border-blue-800 transition-all placeholder:text-slate-200">
+                </div>
+
+                <div class="space-y-2 group">
+                    <label class="block text-[10px] font-black uppercase text-slate-500 tracking-widest">New Security Key</label>
+                    <input type="password" name="new_password" required placeholder="••••••••"
+                        class="w-full border-b-2 border-slate-200 py-3 bg-transparent font-semibold text-slate-800 outline-none focus:border-blue-800 transition-all placeholder:text-slate-300">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-800 py-5 text-white text-[11px] font-black uppercase tracking-[0.4em] hover:bg-slate-900 transition-all shadow-xl">
+                    Re-Authorize Access
+                </button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
+                    Didn't receive code? <a href="/myapp/forgot_password_send_otp/" class="text-blue-600 hover:underline">Resend</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('animationend', (e) => {
+            if (e.animationName === 'fadeOut') e.target.remove();
+        });
+    </script>
+</body>
+</html>

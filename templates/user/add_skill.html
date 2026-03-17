@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Skill · Dashboard</title>
+    <style>
+        /* -------------------- RESET & BASE -------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f6fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* main card */
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.15);
+            padding: 2.5rem 2.5rem 3rem;
+        }
+
+        /* header */
+        h2 {
+            font-weight: 600;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0a2540;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2:before {
+            content: '✨';
+            font-size: 2rem;
+        }
+
+        .sub-header {
+            color: #5f6b7a;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            border-left: 3px solid #1a73e8;
+            padding-left: 1rem;
+        }
+
+        /* form elements */
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #475569;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            background: #fafcff;
+            transition: 0.2s;
+            outline: none;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #1a73e8;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26,115,232,0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #a0b3c9;
+            opacity: 0.7;
+        }
+
+        /* button group */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+            border: none;
+            flex: 0 0 auto;
+        }
+
+        .btn-primary:hover {
+            background: #0b5bcc;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(26, 115, 232, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1e2b3c;
+            text-decoration: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 2px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .btn-secondary:before {
+            content: '←';
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* optional small note */
+        .hint {
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+            border-top: 1px dashed #dce5ef;
+            padding-top: 1.5rem;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .card {
+                padding: 1.8rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-primary, .btn-secondary {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Add new skill</h2>
+        <div class="sub-header">Expand your toolbox — every detail matters</div>
+
+        <form action="/myapp/addskillpost/" method="post">
+            <!-- skill name -->
+            <div class="form-group">
+                <label for="skill">Skill name</label>
+                <input type="text" name="skill" id="skill" placeholder="e.g., Python, UX Research, ..." required>
+            </div>
+
+            <!-- details -->
+            <div class="form-group">
+                <label for="details">Details / description</label>
+                <textarea name="details" id="details" rows="5" placeholder="Describe your proficiency, experience, or any notes..."></textarea>
+            </div>
+
+            <!-- actions -->
+            <div class="button-group">
+                <button type="submit" class="btn-primary">Add skill</button>
+                <a href="/myapp/view_skill" class="btn-secondary">Back to list</a>
+            </div>
+        </form>
+
+        <div class="hint">
+            ⚡ fields with <span style="color:#1a73e8;">*</span> are recommended
+        </div>
+    </div>
+
+    <!-- optional: very light js to mark required (just for visual) -->
+    <script>
+        (function() {
+            document.querySelectorAll('input[required], textarea[required]').forEach(field => {
+                let label = document.querySelector('label[for="'+field.id+'"]');
+                if(label) label.innerHTML += ' <span style="color:#1a73e8;">*</span>';
+            });
+        })();
+    </script>
+</body>
+</html>

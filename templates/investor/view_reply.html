@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeedBridge | Communication Log</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)),
+                              url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        .heading-font { font-family: 'Outfit', sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="antialiased min-h-screen p-6 md:p-12">
+
+    <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+            <div>
+                <h1 class="heading-font text-4xl font-bold text-white mb-2">Support History</h1>
+                <p class="text-slate-400">Track your submitted complaints and official resolutions.</p>
+            </div>
+            <a href="/myapp/investor_send_complaint/" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-2xl font-bold text-sm transition-all shadow-lg shadow-blue-500/20 flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                New Complaint
+            </a>
+        </div>
+
+        <div class="glass-panel rounded-[2rem] overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse table-fixed">
+                    <thead>
+                        <tr class="bg-white/5">
+                            <th class="p-6 text-xs font-bold text-slate-400 uppercase tracking-widest w-[5%]">ID</th>
+                            <th class="p-6 text-xs font-bold text-slate-400 uppercase tracking-widest w-[30%]">Your Complaint</th>
+                            <th class="p-6 text-xs font-bold text-slate-400 uppercase tracking-widest w-[45%]">Official Reply</th>
+                            <th class="p-6 text-xs font-bold text-slate-400 uppercase tracking-widest w-[20%] text-right">Status & Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        {% for i in data %}
+                        <tr class="hover:bg-white/5 transition-colors group">
+                            <td class="p-6 text-slate-500 font-mono text-sm truncate">{{ forloop.counter }}</td>
+
+                            <td class="p-6 break-words">
+                                <p class="text-slate-200 text-sm leading-relaxed">{{ i.complaint }}</p>
+                            </td>
+
+                            <td class="p-6 break-words">
+                                {% if i.reply and i.reply != "pending" %}
+                                    <div class="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl">
+                                        <p class="text-emerald-400 text-sm leading-relaxed">
+                                            <span class="block text-[10px] font-black uppercase mb-1 opacity-60">Admin Response:</span>
+                                            {{ i.reply }}
+                                        </p>
+                                    </div>
+                                {% else %}
+                                    <span class="text-slate-500 italic text-sm">Waiting for review</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="p-6 text-right align-top">
+                                <div class="flex flex-col items-end">
+                                    {% if i.reply and i.reply != "pending" %}
+                                        <span class="px-3 py-1 bg-emerald-500 text-white text-[10px] font-black uppercase tracking-tighter rounded-full mb-2">Resolved</span>
+                                    {% else %}
+                                        <span class="px-3 py-1 bg-amber-500/20 text-amber-500 text-[10px] font-black uppercase tracking-tighter rounded-full mb-2">In Progress</span>
+                                    {% endif %}
+                                    <span class="text-slate-500 text-xs font-medium">{{ i.date }}</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="p-20 text-center text-slate-500">
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-12 h-12 mb-4 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                                    <p>No communication records found.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <a href="javascript:history.back()" class="text-slate-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-all">
+                Return to Directory
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Verify Investors · Seedbridge</title>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (optional for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;  /* same as verify users page */
+            padding: 40px 20px;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .page-header {
+            padding: 24px 28px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 0 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: white;
+        }
+
+        th {
+            background: #1e293b;        /* dark header like verify users */
+            color: white;
+            font-weight: 600;
+            padding: 16px 14px;
+            text-align: center;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* investor info */
+        .investor-name {
+            font-weight: 600;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .investor-name img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #e2e8f0;
+        }
+
+        .qualification, .industry {
+            font-size: 13px;
+        }
+
+        .contact-info {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .location {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .proof-link {
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 30px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .proof-link:hover {
+            background: #e2e8f0;
+            color: #1d4ed8;
+        }
+
+        /* action buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .accept-btn {
+            background: #22c55e;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            transition: background 0.2s;
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        .accept-btn:hover {
+            background: #16a34a;
+        }
+
+        .reject-btn {
+            background: #ef4444;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            transition: background 0.2s;
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        .reject-btn:hover {
+            background: #dc2626;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: capitalize;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .status-badge.accepted {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* back link */
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: #0f172a;
+        }
+
+        @media (max-width: 900px) {
+            body { padding: 20px; }
+            th, td { padding: 12px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Investor Verification Queue</h1>
+        <p>Review investor profiles and documentation for platform approval.</p>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name & Photo</th>
+                    <th>Qualification</th>
+                    <th>Industry</th>
+                    <th>Contact</th>
+                    <th>Location</th>
+                    <th>Verification Proof</th>
+                    <th>Description</th>
+                    <th>Action / Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>
+                        <div class="investor-name">
+                            <img src="{{ i.photo.url }}" alt="photo">
+                            <span>{{ i.name }}</span>
+                        </div>
+                    </td>
+                    <td class="qualification">{{ i.qualification }}</td>
+                    <td class="industry">{{ i.industry }}</td>
+                    <td class="contact-info">
+                        <i class="fas fa-phone-alt" style="color:#64748b; font-size:11px; margin-right:4px;"></i> {{ i.phone }}<br>
+                        <i class="fas fa-envelope" style="color:#64748b; font-size:11px; margin-right:4px;"></i> {{ i.email }}
+                    </td>
+                    <td class="location">
+                        {{ i.place }}<br>
+                        {{ i.post }} - {{ i.pin }}
+                    </td>
+                    <td>
+                        <a href="{{ i.proof.url }}" target="_blank" class="proof-link">
+                            <i class="fas fa-file-pdf"></i> View Document
+                        </a>
+                    </td>
+                    <td>{{ i.description }}</td>
+                    <td>
+                        {% if i.status == 'pending' %}
+                            <div class="action-buttons">
+                                <a href="/myapp/accept_investor/{{ i.id }}" class="accept-btn">
+                                    <i class="fas fa-check" style="margin-right:4px;"></i> Accept
+                                </a>
+                                <a href="/myapp/reject_investor/{{ i.id }}" class="reject-btn">
+                                    <i class="fas fa-times" style="margin-right:4px;"></i> Reject
+                                </a>
+                            </div>
+                        {% else %}
+                            <span class="status-badge {% if i.status == 'accepted' %}accepted{% elif i.status == 'rejected' %}rejected{% endif %}">
+                                {{ i.status }}
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <i class="fas fa-user-clock"></i>
+                            <p>No pending verification requests.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="back-link">
+        <a href="javascript:history.back()">← Return to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

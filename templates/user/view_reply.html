@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Accounts & Complaints</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+            position: relative;
+            font-weight: 600;
+        }
+
+        h1:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            margin: 15px auto;
+            border-radius: 4px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: none !important;
+        }
+
+        th {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            font-weight: 600;
+            padding: 18px 15px;
+            text-align: left;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            border: none !important;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            color: #34495e;
+            border: none !important;
+            transition: all 0.3s ease;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+        }
+
+        tr:hover {
+            background-color: #f8faff;
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        tr:hover td {
+            background-color: #f8faff;
+        }
+
+        td:first-child, th:first-child {
+            padding-left: 25px;
+        }
+
+        td:last-child, th:last-child {
+            padding-right: 25px;
+        }
+
+        .slno-cell {
+            font-weight: 600;
+            color: #2c3e50;
+            background-color: #f8faff;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .date-cell {
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .complaint-cell {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #2c3e50;
+        }
+
+        .reply-cell {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-style: italic;
+        }
+
+        .investor-cell {
+            font-weight: 600;
+            color: #2c3e50;
+            background-color: #f0f7ff;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff3e0;
+            color: #e67e22;
+        }
+
+        .status-resolved {
+            background-color: #e8f5e8;
+            color: #27ae60;
+        }
+
+        .action-row {
+            background-color: #f8faff;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .btn-send {
+            display: inline-block;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.6);
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+        }
+
+        .btn-send:active {
+            transform: translateY(0);
+        }
+
+        .btn-send i {
+            margin-right: 8px;
+            font-style: normal;
+            font-size: 1.2em;
+        }
+
+        /* new back button style */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(44, 62, 80, 0.1);
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(44, 62, 80, 0.2);
+            margin-right: 15px;
+        }
+
+        .back-button:hover {
+            background: rgba(44, 62, 80, 0.2);
+            transform: translateX(-3px);
+        }
+
+        .back-button i {
+            font-style: normal;
+            font-size: 1.2em;
+        }
+
+        .header-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+            padding: 12px 25px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #ecf0f1;
+        }
+
+        .stats-card span {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .stats-card .count {
+            color: #3498db;
+            font-size: 1.2em;
+            margin-left: 8px;
+            background: white;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 60px;
+            color: #95a5a6;
+            font-size: 1.2em;
+            background: #f8faff;
+            border-radius: 10px;
+        }
+
+        .empty-message i {
+            display: block;
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+
+        .complaint-preview {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* button group for back and send */
+        .action-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.9em;
+            }
+
+            td:first-child, th:first-child {
+                padding-left: 15px;
+            }
+
+            td:last-child, th:last-child {
+                padding-right: 15px;
+            }
+
+            .btn-send {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .complaint-cell, .reply-cell {
+                max-width: 150px;
+            }
+
+            .stats-card {
+                width: 100%;
+                text-align: center;
+            }
+
+            .action-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back-button {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .complaint-cell, .reply-cell {
+                max-width: 100px;
+            }
+
+            th {
+                font-size: 0.8em;
+                padding: 12px 5px;
+            }
+
+            td {
+                padding: 10px 5px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Complaints & Reply</h1>
+
+        <div class="header-stats">
+            <div class="stats-card">
+                <span>Total Complaints</span>
+                <span class="count">{{ data|length }}</span>
+            </div>
+            <div class="stats-card">
+                <span>Pending Replies</span>
+                <span class="count">
+                    {% with pending=0 %}
+                        {% for i in data %}
+                            {% if not i.reply %}
+                                {% with pending=pending|add:1 %}{% endwith %}
+                            {% endif %}
+                        {% endfor %}
+                        {{ pending }}
+                    {% endwith %}
+                </span>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Date</th>
+                        <th>Complaint</th>
+                        <th>Reply</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td class="slno-cell">{{ forloop.counter }}</td>
+                        <td class="date-cell">{{ i.date }}</td>
+                        <td class="complaint-cell" title="{{ i.complaint }}">
+                            <span class="complaint-preview">{{ i.complaint }}</span>
+                        </td>
+                        <td class="reply-cell" title="{% if i.reply %}{{ i.reply }}{% else %}No reply yet{% endif %}">
+                            {% if i.reply %}
+                                <span class="status-badge status-resolved">✓ {{ i.reply }}</span>
+                            {% else %}
+                                <span class="status-badge status-pending">⏳ Awaiting reply</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            <i>📝</i>
+                            No complaints found. Be the first to send a complaint!
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    <tr class="action-row">
+                        <td colspan="5" style="text-align: center; padding: 25px;">
+                            <a href="/myapp/sendcomplaint/" class="btn-send">
+                                <i>✉️</i> Send New Complaint
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Back to Dashboard button added below table -->
+        <div class="action-group">
+            <a href="/myapp/userdashboard/" class="back-button">
+                <i>←</i> Back to Dashboard
+            </a>
+            <div style="color: #7f8c8d; font-size: 0.9rem;">
+                <small>Click on complaint or reply to see full text</small>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

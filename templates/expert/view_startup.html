@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Management | Seedbridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* ===== FULL UI STYLING ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== HEADER AREA ===== */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-left h1 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-left i { color: #10b981; }
+
+        .btn-group { display: flex; gap: 1rem; }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-back { background: rgba(255,255,255,0.1); color: white; }
+        .btn-back:hover { background: rgba(255,255,255,0.2); }
+
+        .btn-add { background: #2563eb; color: white; }
+        .btn-add:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        /* ===== GRID LAYOUT ===== */
+        .startups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .startup-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            transition: 0.3s;
+            border-top: 5px solid #2563eb;
+            color: #1e293b;
+        }
+
+        .startup-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-id {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .startup-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .description-box {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            min-height: 80px;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .action-btns {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-del {
+            background: #fee2e2;
+            color: #ef4444;
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn-del:hover { background: #ef4444; color: white; }
+
+        /* Empty state */
+        .empty-container {
+            text-align: center;
+            padding: 5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            border: 2px dashed rgba(255,255,255,0.1);
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-section">
+            <div class="header-left">
+                <h1><i class="fas fa-rocket"></i> Startup Portfolio</h1>
+                <p style="color: #94a3b8; margin-top: 5px;">Manage and monitor submitted business ideas</p>
+            </div>
+            <div class="btn-group">
+                <button onclick="history.back()" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <a href="/myapp/add_startup_get/" class="btn btn-add">
+                    <i class="fas fa-plus"></i> Add New
+                </a>
+            </div>
+        </div>
+
+        <div class="startups-grid">
+            {% for i in data %}
+            <div class="startup-card">
+                <span class="card-id">#{{ forloop.counter }}</span>
+                
+                <h3><i class="fas fa-lightbulb" style="color: #f59e0b;"></i> {{ i.ideas }}</h3>
+                
+                <div class="description-box">
+                    {{ i.details }}
+                </div>
+
+                <div class="meta-info">
+                    <span><i class="far fa-calendar-alt"></i> {{ i.date }}</span>
+                    <span style="color: #10b981; font-weight: 600;">Active</span>
+                </div>
+
+                <div class="action-btns">
+                    <a href="/myapp/delete_startup/{{ i.id }}/" 
+                       class="btn-del" 
+                       onclick="return confirm('Delete this startup?')">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-container">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: #475569; margin-bottom: 1rem;"></i>
+                <h3>No Startups Found</h3>
+                <p style="color: #94a3b8; margin-bottom: 2rem;">You haven't added any startup records yet.</p>
+                <a href="/myapp/add_startup_get/" class="btn btn-add" style="display: inline-flex;">Start Adding</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

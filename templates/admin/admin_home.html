@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center | Seedbridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* ===== ADMIN CORE STYLING ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        :root {
+            --sidebar-width: 280px;
+            --admin-navy: #0f172a;
+            --admin-accent: #3b82f6;
+            --admin-danger: #ef4444;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--admin-navy);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .sidebar-header i { color: var(--admin-accent); }
+
+        .nav-menu {
+            padding: 1.5rem 0;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 2rem;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+            gap: 15px;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border-left-color: var(--admin-accent);
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: white;
+            border-left-color: var(--admin-accent);
+        }
+
+        .nav-item.logout {
+            margin-top: auto;
+            color: #fca5a5;
+        }
+
+        .nav-item.logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--admin-danger);
+            border-left-color: var(--admin-danger);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 2.5rem;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        /* ===== DASHBOARD GRID ===== */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .admin-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .icon-blue { background: #eff6ff; color: #3b82f6; }
+        .icon-green { background: #ecfdf5; color: #10b981; }
+        .icon-purple { background: #f5f3ff; color: #8b5cf6; }
+        .icon-orange { background: #fff7ed; color: #f59e0b; }
+
+        .card-info h3 { font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card-info p { font-size: 1.5rem; font-weight: 700; color: #1e293b; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-shield-alt"></i>
+            <span>SEEDBRIDGE</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="/myapp/" class="nav-item active">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="/myapp/verify_investor/" class="nav-item">
+                <i class="fas fa-user-check"></i> Verify Investor
+            </a>
+            <a href="/myapp/verify_user/" class="nav-item">
+                <i class="fas fa-users-cog"></i> Verify User
+            </a>
+            <a href="/myapp/view_expert_get/" class="nav-item">
+                <i class="fas fa-user-tie"></i> Manage Experts
+            </a>
+            <a href="/myapp/view_feedback/" class="nav-item">
+                <i class="fas fa-comment-alt"></i> View Feedbacks
+            </a>
+            <a href="/myapp/view_complaint/" class="nav-item">
+                <i class="fas fa-exclamation-triangle"></i> View Complaints
+            </a>
+            <a href="/myapp/view_ideas/" class="nav-item">
+                <i class="fas fa-lightbulb"></i> Startup Ideas
+            </a>
+
+            <a href="/myapp/login_get/" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>System Overview</h1>
+            <div class="admin-profile">
+                <i class="fas fa-user-circle" style="font-size: 1.5rem; color: #64748b;"></i>
+                <span style="font-weight: 600; color: #1e293b;">Super Admin</span>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <div class="admin-card">
+                <div class="card-icon icon-blue">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Pending Investors</h3>
+                    <p>12 Requests</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-icon icon-green">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Total Ideas</h3>
+                    <p>148 Submissions</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-icon icon-purple">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Active Experts</h3>
+                    <p>24 Professionals</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-icon icon-orange">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <div class="card-info">
+                    <h3>Complaints</h3>
+                    <p>3 New</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 20px; border: 1px solid #e2e8f0;">
+            <h2 style="font-size: 1.2rem; margin-bottom: 1rem; color: #1e293b;">Welcome, Administrator</h2>
+            <p style="color: #64748b; line-height: 1.6;">Use the sidebar to manage platform verifications, monitor user activity, and moderate startup discussions. Ensure all investors and experts are verified before they gain access to the secure network.</p>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeedBridge | Submit Feedback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0f172a; }
+        .glass-panel { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .heading-font { font-family: 'Outfit', sans-serif; }
+        /* Star logic */
+        .star { cursor: pointer; color: #475569; transition: color 0.2s; }
+        .star.active { color: #fbbf24; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="glass-panel w-full max-w-lg rounded-[2rem] p-10 shadow-2xl">
+        <div class="text-center mb-8">
+            <h2 class="heading-font text-3xl font-bold text-white mb-2">Professional Feedback</h2>
+            <p class="text-slate-400 text-sm">Your insights help us maintain the highest standards of the network.</p>
+        </div>
+
+        <form method="post" class="space-y-6" action="/myapp/sendfeedbackpost/">
+            {% csrf_token %}
+
+            <div class="bg-white/5 p-5 rounded-2xl border border-white/5">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 text-center">Service Rating</p>
+                <input type="hidden" name="rating" id="ratingValue" value="0">
+
+                <div class="flex justify-center gap-2 text-3xl" id="starContainer">
+                    <span class="star" data-value="1">★</span>
+                    <span class="star" data-value="2">★</span>
+                    <span class="star" data-value="3">★</span>
+                    <span class="star" data-value="4">★</span>
+                    <span class="star" data-value="5">★</span>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-300">Detailed Remarks</label>
+                <textarea name="feedback" required rows="4"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
+                    placeholder="Provide your professional observation..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl transition-all shadow-lg shadow-blue-900/50">
+                Submit Feedback
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <a href="/myapp/viewfeedback/" class="text-xs font-bold text-slate-500 hover:text-blue-400 uppercase tracking-widest transition-colors">
+                View Existing Feedback
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('ratingValue');
+
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                ratingInput.value = value;
+
+                // Update visual state
+                stars.forEach(s => s.classList.remove('active'));
+                for (let i = 0; i < value; i++) {
+                    stars[i].classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

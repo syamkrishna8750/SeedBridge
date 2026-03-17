@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills · Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+background:#f4f6fb;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:2rem 1rem;
+}
+
+/* CARD */
+
+.card{
+max-width:1000px;
+width:100%;
+background:white;
+border-radius:28px;
+box-shadow:0 20px 40px -10px rgba(0,20,50,0.15);
+padding:2rem 2rem 2.5rem;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+margin-bottom:2rem;
+}
+
+h2{
+font-weight:600;
+font-size:1.9rem;
+letter-spacing:-0.02em;
+color:#0a2540;
+display:flex;
+align-items:center;
+gap:0.5rem;
+}
+
+h2:before{
+content:'⚡';
+font-size:2rem;
+}
+
+/* BUTTON GROUP */
+
+.btn-group{
+display:flex;
+gap:10px;
+}
+
+/* ADD BUTTON */
+
+.btn-add{
+background:#1a73e8;
+color:white;
+text-decoration:none;
+padding:0.7rem 1.8rem;
+border-radius:60px;
+font-weight:500;
+font-size:1rem;
+transition:0.2s;
+box-shadow:0 4px 10px rgba(26,115,232,0.3);
+display:inline-flex;
+align-items:center;
+gap:6px;
+}
+
+.btn-add:hover{
+background:#0b5bcc;
+transform:scale(1.02);
+box-shadow:0 8px 18px rgba(26,115,232,0.4);
+}
+
+.btn-add:after{
+content:'＋';
+font-size:1.3rem;
+}
+
+/* BACK BUTTON */
+
+.btn-back{
+background:#eef2f7;
+color:#334155;
+text-decoration:none;
+padding:0.7rem 1.6rem;
+border-radius:60px;
+font-weight:500;
+transition:0.2s;
+display:inline-flex;
+align-items:center;
+gap:5px;
+}
+
+.btn-back:hover{
+background:#dce3ec;
+}
+
+.btn-back:before{
+content:"←";
+font-size:1.1rem;
+}
+
+/* TABLE */
+
+.skills-table{
+width:100%;
+border-collapse:separate;
+border-spacing:0 10px;
+}
+
+.skills-table thead th{
+text-align:left;
+padding:0.8rem 1rem;
+font-weight:600;
+font-size:0.9rem;
+text-transform:uppercase;
+color:#5f6b7a;
+border-bottom:2px solid #e2e8f0;
+}
+
+.skills-table tbody tr{
+background:white;
+border-radius:18px;
+transition:0.15s;
+box-shadow:0 4px 12px rgba(0,0,0,0.02);
+}
+
+.skills-table tbody td{
+padding:1.2rem 1rem;
+font-size:1rem;
+color:#1e2b3c;
+}
+
+.skills-table tbody tr:hover{
+box-shadow:0 8px 18px rgba(0,20,50,0.08);
+background:#fbfdff;
+}
+
+/* ACTION LINKS */
+
+.action-links a{
+text-decoration:none;
+font-weight:500;
+font-size:0.9rem;
+padding:0.3rem 1rem;
+border-radius:30px;
+margin-right:0.5rem;
+display:inline-block;
+}
+
+.action-links a:first-child{
+background:#eef2ff;
+color:#1a4c8c;
+}
+
+.action-links a:last-child{
+background:#fee9e7;
+color:#b33c2b;
+}
+
+/* EMPTY */
+
+.empty-row td{
+text-align:center;
+padding:3rem 1rem;
+color:#7e8b9c;
+font-style:italic;
+}
+
+/* FOOTER */
+
+.footer-note{
+margin-top:2.2rem;
+font-size:0.85rem;
+color:#99a7b9;
+text-align:center;
+border-top:1px solid #eef2f6;
+padding-top:1.5rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="header">
+
+<h2>Skill inventory</h2>
+
+<div class="btn-group">
+<a href="javascript:history.back()" class="btn-back">Back</a>
+<a href="/myapp/add_skill/" class="btn-add">Add new</a>
+</div>
+
+</div>
+
+<table class="skills-table">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Skill</th>
+<th>Details</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ i.skill }}</td>
+<td>{{ i.details }}</td>
+<td class="action-links">
+<a href="/myapp/edit_skill/{{i.id}}">Edit</a>
+<a href="/myapp/deleteskill/{{i.id}}">Delete</a>
+</td>
+</tr>
+
+{% empty %}
+
+<tr class="empty-row">
+<td colspan="4">✨ No skills added yet — click "Add new" to get started.</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+<div class="footer-note">
+⚙️ manage your professional skills
+</div>
+
+</div>
+
+</body>
+</html>
+

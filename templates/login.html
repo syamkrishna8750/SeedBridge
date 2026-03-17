@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SeedBridge Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80");
+
+background-size:cover;
+background-position:center;
+
+}
+
+/* LOGIN CARD */
+
+.login-container{
+
+width:380px;
+padding:40px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,0.25);
+
+box-shadow:0 15px 35px rgba(0,0,0,0.35);
+
+text-align:center;
+
+color:white;
+
+}
+
+/* TITLE */
+
+.login-container h1{
+
+font-size:28px;
+margin-bottom:8px;
+
+}
+
+.login-container p{
+
+font-size:14px;
+margin-bottom:30px;
+opacity:0.9;
+
+}
+
+/* INPUT */
+
+.input-group{
+
+margin-bottom:18px;
+
+}
+
+.input-group input{
+
+width:100%;
+padding:12px 15px;
+
+border:none;
+outline:none;
+
+border-radius:25px;
+
+background:rgba(255,255,255,0.25);
+
+color:white;
+
+font-size:14px;
+
+}
+
+.input-group input::placeholder{
+
+color:#eee;
+
+}
+
+/* OPTIONS */
+
+.options{
+
+display:flex;
+justify-content:space-between;
+
+font-size:13px;
+
+margin-bottom:20px;
+
+}
+
+.options a{
+
+color:white;
+text-decoration:none;
+
+}
+
+/* BUTTON */
+
+.login-btn{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:25px;
+
+background:#ffb199;
+
+color:#333;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.login-btn:hover{
+
+background:#ffa07a;
+
+}
+
+/* DIVIDER */
+
+.divider{
+
+margin:25px 0;
+font-size:13px;
+
+}
+
+/* REGISTER BUTTONS */
+
+.register-buttons{
+
+display:flex;
+gap:10px;
+
+}
+
+.register-btn{
+
+flex:1;
+
+padding:10px;
+
+border-radius:20px;
+
+background:white;
+
+color:#333;
+
+text-decoration:none;
+
+font-size:13px;
+
+font-weight:500;
+
+transition:0.3s;
+
+}
+
+.register-btn:hover{
+
+background:#eee;
+
+}
+
+/* BACK BUTTON */
+
+.back-home{
+
+position:absolute;
+
+top:20px;
+left:20px;
+
+color:white;
+
+text-decoration:none;
+
+background:rgba(255,255,255,0.2);
+
+padding:8px 15px;
+
+border-radius:20px;
+
+font-size:14px;
+
+}
+
+.back-home:hover{
+
+background:rgba(255,255,255,0.4);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="/myapp/home/" class="back-home">
+<i class="fa fa-arrow-left"></i> Back
+</a>
+
+<div class="login-container">
+
+<h1>Login</h1>
+<p>Access your SeedBridge account</p>
+
+<form method="post" action="/myapp/login_post/">
+
+<div class="input-group">
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<div class="options">
+
+<label>
+<input type="checkbox"> Remember Me
+</label>
+
+<a href="/myapp/forgot_password_send_otp/">Forgot Password</a>
+
+</div>
+
+<button type="submit" class="login-btn">
+SIGN IN
+</button>
+
+</form>
+
+<div class="divider">
+— Register —
+</div>
+
+<div class="register-buttons">
+
+<a href="/myapp/userRegister/" class="register-btn">
+Startup
+</a>
+
+<a href="/myapp/InvestorRegister/" class="register-btn">
+Investor
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+{% load tz %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Seedbridge</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(rgba(15,23,42,0.85),rgba(30,41,59,0.8)),
+            url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');
+            background-size:cover;
+            color:white;
+        }
+
+        .header{
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(10px);
+            padding:1rem 2rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            font-size:1.5rem;
+            font-weight:700;
+        }
+
+        .container{
+            max-width:1400px;
+            margin:2rem auto;
+            padding:0 2rem;
+        }
+
+        /* WELCOME */
+        .welcome-card{
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(10px);
+            border-radius:20px;
+            padding:1.5rem 2rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:2rem;
+        }
+
+        .welcome-card h1{
+            font-size:1.8rem;
+        }
+
+        /* GRID */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:1.2rem;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.1);
+            padding:1.5rem;
+            border-radius:20px;
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+            background:rgba(255,255,255,0.15);
+        }
+
+        .card-icon{
+            font-size:2rem;
+            margin-bottom:10px;
+        }
+
+        .card h3{
+            font-size:1.2rem;
+            margin-bottom:5px;
+        }
+
+        .card p{
+            font-size:0.9rem;
+            opacity:0.8;
+        }
+
+        @media(max-width:1000px){
+            .grid{grid-template-columns:repeat(2,1fr);}
+        }
+
+        @media(max-width:600px){
+            .grid{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        <i class="fas fa-seedling"></i> Seedbridge
+    </div>
+
+    <a href="/myapp/login_get/" style="color:white;text-decoration:none;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+<div class="container">
+
+    <!-- ✅ WELCOME HEADER -->
+    <div class="welcome-card">
+        <div>
+            <h1>👋 Welcome, {{ user_name }}</h1>
+            <p>{{ now|date:"l, F j, Y" }}</p>
+
+            <!-- 🔥 USER NAME DISPLAY -->
+            <div style="margin-top:10px;font-size:16px;color:#cbd5f5;">
+                Logged in as: <b style="color:#10b981;">{{ user_name }}</b>
+            </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.1);padding:10px 20px;border-radius:50px;">
+            <i class="fas fa-user"></i> {{ user_name }}
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <a href="/myapp/view_skill/" class="card">
+            <div class="card-icon">🛠</div>
+            <h3>Skills</h3>
+            <p>Manage your startup skills</p>
+        </a>
+
+        <a href="/myapp/viewscheme/" class="card">
+            <div class="card-icon">📑</div>
+            <h3>Schemes</h3>
+            <p>View available schemes</p>
+        </a>
+
+
+        <a href="/myapp/viewNotification/" class="card">
+            <div class="card-icon">🔔</div>
+            <h3>Notification</h3>
+            <p>Check updates</p>
+        </a>
+
+        <a href="/myapp/view_recommendation_get/" class="card">
+            <div class="card-icon">📊</div>
+            <h3>Recommendation</h3>
+            <p>View suggestions</p>
+        </a>
+
+        <a href="/myapp/viewideas/" class="card">
+            <div class="card-icon">💡</div>
+            <h3>My Ideas</h3>
+            <p>Manage ideas</p>
+        </a>
+
+        <a href="/myapp/view_offers/" class="card">
+            <div class="card-icon">📨</div>
+            <h3>Offers</h3>
+            <p>Investor offers</p>
+        </a>
+
+        <a href="/myapp/viewrequest_status/" class="card">
+            <div class="card-icon">📌</div>
+            <h3>Status</h3>
+            <p>Track requests</p>
+        </a>
+
+        <a href="/myapp/viewinvestor/" class="card">
+            <div class="card-icon">👁</div>
+            <h3>View Investor</h3>
+            <p>Explore investors</p>
+        </a>
+
+        <a href="/myapp/userviewexpert/" class="card">
+            <div class="card-icon">👨‍💼</div>
+            <h3>View Expert</h3>
+            <p>Explore experts</p>
+        </a>
+
+        <a href="/myapp/view_reply/" class="card">
+            <div class="card-icon">⚠</div>
+            <h3>Complaint</h3>
+            <p>View replies</p>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

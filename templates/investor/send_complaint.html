@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Complaint · Seedbridge</title>
+    <!-- Font Awesome 6 (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter (professional & clean) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #d9e0ed 0%, #c2cde5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* soft light overlay for depth */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.3) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        /* main card – frosted glass */
+        .complaint-card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 40px;
+            box-shadow: 0 35px 65px -20px rgba(0, 20, 40, 0.3);
+            padding: 2.5rem 2.5rem;
+            animation: fadeIn 0.5s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* header area */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(6px);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-size: 2.2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 18px -12px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.1rem;
+        }
+
+        .subtitle {
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .subtitle i {
+            color: #2563eb;
+            font-size: 0.7rem;
+        }
+
+        /* label */
+        .label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+            border: 1px solid rgba(255,255,255,0.4);
+            margin-bottom: 0.8rem;
+        }
+
+        .label i {
+            color: #2563eb;
+        }
+
+        /* textarea */
+        textarea {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.5);
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(6px);
+            border-radius: 30px;
+            padding: 1.2rem 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #0f172a;
+            resize: vertical;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #2563eb;
+            background: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea::placeholder {
+            color: rgba(30, 41, 59, 0.6);
+            font-weight: 400;
+        }
+
+        /* character counter */
+        .counter {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #334155;
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(2px);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            width: fit-content;
+            margin-left: auto;
+        }
+
+        .counter i {
+            color: #2563eb;
+            font-size: 0.7rem;
+        }
+
+        .counter span {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .preview-box.show {
+            display: block;
+        }
+
+        .preview-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preview-title i {
+            color: #2563eb;
+        }
+
+        .preview-content {
+            color: #0f172a;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1rem;
+            border-radius: 24px;
+        }
+
+        /* buttons */
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .send-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 12px 22px -10px #2563eb;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .send-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 28px -10px #1d4ed8;
+        }
+
+        .send-btn i {
+            font-size: 1rem;
+        }
+
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(6px);
+            color: #0f172a;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -8px rgba(0,0,0,0.2);
+        }
+
+        .cancel-btn i {
+            color: #2563eb;
+        }
+
+        /* footer */
+        .footer {
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+            color: #1e293b;
+            flex-wrap: wrap;
+        }
+
+        .footer span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+
+        .footer i {
+            color: #2563eb;
+        }
+
+        @media (max-width: 600px) {
+            .complaint-card { padding: 1.8rem; }
+            .title { font-size: 1.7rem; }
+            .buttons { flex-direction: column; }
+            .send-btn, .cancel-btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="complaint-card">
+        <form method="post" action="/myapp/investor_sendcomplaintpost/" id="complaintForm">
+            {% csrf_token %}
+
+            <!-- header -->
+            <div class="header">
+                <div class="icon-box">
+                    <i class="fa-regular fa-message"></i>
+                </div>
+                <div>
+                    <div class="title">Send complaint</div>
+                    <div class="subtitle">
+                        <i class="fa-solid fa-circle"></i>
+                        Share your concern with the admin
+                    </div>
+                </div>
+            </div>
+
+            <!-- label -->
+            <div class="label">
+                <i class="fa-regular fa-pen"></i> Your complaint
+            </div>
+
+            <!-- textarea -->
+            <textarea name="complaint" id="complaintInput" rows="3" maxlength="500"
+                      placeholder="Describe your issue or feedback..."></textarea>
+
+            <!-- character counter -->
+            <div class="counter">
+                <i class="fa-regular fa-text"></i>
+                <span id="charCount">0</span>/500
+            </div>
+
+            <!-- buttons -->
+            <div class="buttons">
+                <button type="submit" class="send-btn" id="submitBtn">
+                    <i class="fa-regular fa-paper-plane"></i> Send
+                </button>
+                <a href="javascript:history.back()" class="cancel-btn">
+                    <i class="fa-regular fa-arrow-left"></i> Cancel
+                </a>
+            </div>
+
+            <!-- footer -->
+            <div class="footer">
+                <span><i class="fa-regular fa-lock"></i> confidential</span>
+                <span><i class="fa-regular fa-clock"></i> response within 48h</span>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        (function() {
+            const input = document.getElementById('complaintInput');
+            const charSpan = document.getElementById('charCount');
+            const previewBox = document.getElementById('previewBox');
+            const previewContent = document.getElementById('previewContent');
+            const form = document.getElementById('complaintForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // live character count and preview
+            input.addEventListener('input', function() {
+                const len = this.value.length;
+                charSpan.textContent = len;
+
+                // color hint
+                if (len > 450) {
+                    charSpan.style.color = '#dc2626';
+                } else if (len > 400) {
+                    charSpan.style.color = '#f59e0b';
+                } else {
+                    charSpan.style.color = '#2563eb';
+                }
+
+                // preview
+                if (this.value.trim() !== '') {
+                    previewBox.classList.add('show');
+                    previewContent.textContent = this.value;
+                } else {
+                    previewBox.classList.remove('show');
+                }
+            });
+
+            // submit with loading state
+            form.addEventListener('submit', function(e) {
+                if (!input.value.trim()) {
+                    e.preventDefault();
+                    alert('Please enter your complaint.');
+                    return;
+                }
+
+                // change button to loading state
+                submitBtn.innerHTML = '<i class="fa-regular fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                // form will submit normally
+            });
+
+            // trigger initial preview if pre-filled (from failed submission)
+            if (input.value.trim()) {
+                previewBox.classList.add('show');
+                previewContent.textContent = input.value;
+                charSpan.textContent = input.value.length;
+            }
+        })();
+    </script>
+</body>
+</html>

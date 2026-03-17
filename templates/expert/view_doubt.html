@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert | Doubt Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* ===== STANDALONE UI STYLING ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #f8fafc;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== HEADER ===== */
+        .header-flex {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.05); padding: 1.5rem 2rem; border-radius: 20px;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header-info h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 12px; }
+        .header-info h2 i { color: #818cf8; }
+
+        .btn-back {
+            padding: 0.7rem 1.2rem; background: rgba(255,255,255,0.1); color: #fff;
+            border-radius: 10px; text-decoration: none; font-weight: 600; border: none; cursor: pointer;
+        }
+
+        /* ===== DOUBT CARDS ===== */
+        .doubt-list { display: flex; flex-direction: column; gap: 1.5rem; }
+        .doubt-card {
+            background: white; border-radius: 20px; padding: 1.5rem; color: #1e293b;
+            display: flex; flex-direction: column; gap: 15px; transition: 0.3s;
+            border-left: 6px solid #818cf8; position: relative;
+        }
+
+        .user-info { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #4338ca; font-size: 0.9rem; }
+        .doubt-text { font-size: 1.1rem; font-weight: 500; color: #0f172a; line-height: 1.5; }
+
+        /* REPLY SECTION */
+        .reply-box {
+            background: #f8fafc; padding: 1rem; border-radius: 12px; border: 1px solid #e2e8f0;
+            font-size: 0.95rem; color: #475569; position: relative;
+        }
+        .reply-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; margin-bottom: 5px; display: block; }
+
+        .status-pending { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; padding: 10px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+        .btn-reply {
+            background: #4338ca; color: white; padding: 8px 16px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 0.85rem; border: none; cursor: pointer;
+        }
+
+        /* ===== MODAL STYLING ===== */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: white; width: 90%; max-width: 500px; padding: 2rem; border-radius: 24px;
+            color: #1e293b; animation: zoomIn 0.3s ease;
+        }
+        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        textarea { width: 100%; padding: 1rem; border-radius: 12px; border: 2px solid #e2e8f0; margin: 1rem 0; font-size: 1rem; height: 120px; resize: none; }
+        textarea:focus { outline: none; border-color: #818cf8; }
+        .modal-btns { display: flex; gap: 10px; }
+        .btn-submit { background: #4338ca; color: white; border: none; padding: 12px; border-radius: 10px; flex: 2; font-weight: 700; cursor: pointer; }
+        .btn-cancel { background: #f1f5f9; color: #64748b; border: none; padding: 12px; border-radius: 10px; flex: 1; font-weight: 600; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-flex">
+            <div class="header-info">
+                <h2><i class="fas fa-comments"></i> Doubt Portal</h2>
+            </div>
+            <button onclick="history.back()" class="btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+
+        <div class="doubt-list">
+            {% for i in data %}
+            <div class="doubt-card">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i> {{ i.USER.name }} | <span style="color: #94a3b8; font-weight: 400;">{{ i.date }}</span>
+                </div>
+
+                <div class="doubt-text">"{{ i.doubt }}"</div>
+
+                {% if i.reply == "pending" or i.reply == "" %}
+                <div class="status-pending">
+                    <span><i class="fas fa-clock"></i> Awaiting your response...</span>
+                    <button class="btn-reply" onclick="openReplyModal('{{ i.id }}', '{{ i.doubt }}')">Reply Now</button>
+                </div>
+                {% else %}
+                <div class="reply-box">
+                    <span class="reply-label">Your Response</span>
+                    {{ i.reply }}
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p style="text-align: center; color: #94a3b8; padding: 3rem;">No doubts recorded yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="replyModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalDoubtTitle" style="margin-bottom: 0.5rem; font-size: 1rem; color: #64748b; font-style: italic;"></h3>
+            <h2 style="color: #0f172a;">Expert Reply</h2>
+
+            <form action="/myapp/ReplyDoubtPost/" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="doubt_id" id="doubt_id">
+                <textarea name="reply_text" placeholder="Type your expert advice here..." required></textarea>
+
+                <div class="modal-btns">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit">Send Reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("replyModal");
+        const doubtIdInput = document.getElementById("doubt_id");
+        const doubtTitle = document.getElementById("modalDoubtTitle");
+
+        function openReplyModal(id, text) {
+            doubtIdInput.value = id;
+            doubtTitle.innerText = '"' + text + '"';
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+        }
+    </script>
+
+</body>
+</html>

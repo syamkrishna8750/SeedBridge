@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask a doubt · Seedbridge</title>
+    <!-- Font Awesome 6 (clean icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter – professional & clean -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            /* deeper gradient to enhance transparency effect */
+            background: linear-gradient(145deg, #e0e8f5 0%, #cbd5e8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #1e293b;
+            position: relative;
+        }
+
+        /* soft animated overlay to make transparency pop */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.2) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        /* main card – fully transparent with backdrop blur (frosted glass) */
+        .doubt-card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.3);   /* semi-transparent white */
+            backdrop-filter: blur(12px);            /* glass blur */
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            box-shadow:
+                0 30px 60px -15px rgba(0, 20, 40, 0.3),
+                0 15px 30px -10px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem 2rem;
+            animation: fadeUp 0.4s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.5);  /* subtle white border */
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* header with icon + title – keep crisp with slight background */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .icon-badge {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.6);   /* transparent white */
+            backdrop-filter: blur(4px);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .card-header h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 5px rgba(255,255,255,0.5);
+        }
+
+        .card-header .sub {
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.3);
+            padding: 0.2rem 1rem 0.2rem 0.5rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            width: fit-content;
+        }
+
+        .card-header .sub i {
+            color: #4f46e5;
+            font-size: 0.65rem;
+        }
+
+        /* form area */
+        .doubt-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem 0.3rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .input-group label i {
+            color: #4f46e5;
+            font-size: 0.9rem;
+            width: 20px;
+        }
+
+        /* textarea – matching transparency, but readable */
+        textarea {
+            width: 100%;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            color: #0f172a;
+        }
+
+        textarea:focus {
+            border-color: #4f46e5;
+            outline: none;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2);
+        }
+
+        textarea::placeholder {
+            color: rgba(30, 41, 59, 0.6);
+            font-weight: 400;
+        }
+
+        /* character hint – transparent style */
+        .hint {
+            font-size: 0.8rem;
+            color: #1e293b;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hint i {
+            color: #4f46e5;
+            font-size: 0.7rem;
+        }
+
+        /* submit button – keep solid for contrast, but with subtle transparency */
+        .submit-btn {
+            background: rgba(79, 70, 229, 0.9);
+ backdrop-filter: blur(4px);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 22px -10px rgba(0,0,0,0.3);
+            margin-top: 0.8rem;
+            letter-spacing: 0.01em;
+        }
+
+        .submit-btn:hover {
+            background: rgba(67, 56, 202, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 28px -10px rgba(0,0,0,0.4);
+        }
+
+        .submit-btn i {
+            font-size: 1rem;
+        }
+
+        /* footer link – back to doubts, transparent style */
+        .footer-link {
+            text-align: center;
+            margin-top: 1.8rem;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .back-link {
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.1s;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.5);
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+        .back-link i {
+            color: #4f46e5;
+        }
+
+        @media (max-width: 480px) {
+            .doubt-card { padding: 2rem 1.5rem; }
+            .card-header h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="doubt-card">
+    <!-- header with icon & title -->
+    <div class="card-header">
+        <div class="icon-badge">
+            <i class="fa-regular fa-message"></i>
+        </div>
+        <div>
+            <h2>Ask a doubt</h2>
+            <div class="sub">
+                <i class="fa-solid fa-circle"></i>
+                Get expert guidance
+            </div>
+        </div>
+    </div>
+
+    <!-- form – same structure, now with transparency -->
+    <form action="/myapp/user_ask_doubt_post/" method="post" class="doubt-form">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <label for="doubt">
+                <i class="fa-regular fa-pen-to-square"></i>
+                Your question
+            </label>
+            <textarea
+                name="doubt"
+                id="doubt"
+                rows="5"
+                placeholder="e.g. How do I validate a startup idea in fintech?"
+                >{{ data.doubt }}</textarea>
+            <div class="hint">
+                <i class="fa-regular fa-circle-info"></i>
+                Be specific — experts reply faster to clear questions
+            </div>
+        </div>
+
+        <!-- submit button with icon -->
+        <button type="submit" class="submit-btn">
+            <i class="fa-regular fa-paper-plane"></i> Send doubt
+        </button>
+    </form>
+
+    <!-- footer link (back to view doubts) with transparent style -->
+    <div class="footer-link">
+        <a href="/myapp/user_view_expert/" class="back-link">
+            <i class="fa-regular fa-arrow-left"></i> Back to all doubts
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

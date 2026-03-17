@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeedBridge | Feedback Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Sidebar-style Header */
+        .side-accent {
+            border-left: 4px solid #4f46e5;
+        }
+
+        /* Card Styling */
+        .feedback-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .feedback-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* Avatar Generator Colors */
+        .avatar-box {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        /* Rating Strength Colors */
+        .rating-high { color: #10b981; background: #ecfdf5; }
+        .rating-mid { color: #f59e0b; background: #fffbeb; }
+        .rating-low { color: #ef4444; background: #fef2f2; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="flex flex-col min-h-screen">
+        <nav class="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-10">
+            <div class="max-w-6xl mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold">S</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight">SeedBridge <span class="text-indigo-600">Analytics</span></span>
+                </div>
+                <button onclick="window.history.back()" class="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Back to Console
+                </button>
+            </div>
+        </nav>
+
+        <main class="flex-grow p-6 md:p-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">Feedback Feed</h1>
+                        <p class="text-slate-500 mt-2 text-lg">Central repository for user-submitted insights and satisfaction ratings.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-white px-6 py-3 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="block text-2xl font-bold text-slate-900">{{ data|length }}</span>
+                            <span class="text-xs font-bold uppercase text-slate-400 tracking-widest">Responses</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    {% for i in data %}
+                    <div class="feedback-item rounded-2xl p-6 side-accent flex flex-col md:flex-row gap-6 items-start">
+
+                        <div class="flex items-center gap-4 md:w-1/4">
+                            <div class="avatar-box w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-inner">
+                                {{ i.USER.name|slice:":1" }}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 leading-none">{{ i.USER.name }}</h3>
+                                <span class="text-xs text-slate-400 font-medium mt-1 inline-block">{{ i.date }}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                                <p class="text-slate-700 leading-relaxed font-medium">
+                                    {{ i.feedback }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="md:w-32 flex flex-col items-center justify-center gap-2">
+                            <div class="w-full text-center py-2 rounded-xl font-black text-2xl
+                                {% if i.rating|add:0 >= 4 %} rating-high
+                                {% elif i.rating|add:0 >= 2 %} rating-mid
+                                {% else %} rating-low {% endif %}">
+                                {{ i.rating }}<span class="text-sm">/5</span>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase text-slate-400">Rating</span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200">
+                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Archive Empty</h3>
+                        <p class="text-slate-500">New user feedback will appear here as it arrives.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <footer class="p-8 text-center text-slate-400 text-xs font-medium border-t border-slate-100 bg-white">
+            &copy; 2026 SeedBridge Enterprise • Internal Admin Access Only
+        </footer>
+    </div>
+
+</body>
+</html>

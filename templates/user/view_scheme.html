@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Schemes · Seedbridge</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Font: Inter (matches previous transparent pages) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            /* same gradient background as doubt resolution page */
+            background: linear-gradient(145deg, #d9e0ed 0%, #c2cde5 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+            position: relative;
+        }
+
+        /* soft overlay for depth */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* main card – fully transparent with backdrop blur (frosted glass) */
+        .schemes-container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 32px;
+            box-shadow: 0 30px 60px -15px rgba(0, 20, 40, 0.3),
+                        0 20px 40px -20px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem 2rem;
+            animation: fadeScale 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* header area – exactly like doubt resolution */
+        .schemes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-left .icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .header-left h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .header-left .sub {
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .header-left .sub i {
+            color: #4f46e5;
+            font-size: 0.75rem;
+        }
+
+        /* search section – integrated, transparent */
+        .search-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4f46e5;
+            font-size: 1rem;
+            z-index: 2;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(30, 41, 59, 0.7);
+            font-weight: 400;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: rgba(79, 70, 229, 0.8);
+            background: rgba(255,255,255,0.4);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        }
+
+
+        .action-btn i {
+            color: #4f46e5;
+            font-size: 1rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -10px rgba(0,0,0,0.2);
+        }
+
+        /* table card – transparent */
+        .table-card {
+            background: transparent;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.5);
+            overflow: auto;
+            box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        .schemes-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+            font-size: 0.95rem;
+            background: transparent;
+        }
+
+        .schemes-table thead tr {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .schemes-table th {
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            white-space: nowrap;
+        }
+
+        .schemes-table th i {
+            margin-right: 0.5rem;
+            color: #4f46e5;
+        }
+
+        .schemes-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            color: #1e293b;
+            vertical-align: middle;
+            background: transparent;
+        }
+
+        .schemes-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schemes-table tbody tr {
+            transition: background 0.2s;
+            background: transparent;
+        }
+
+        .schemes-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(3px);
+        }
+
+        /* expert badge – transparent */
+        .expert-badge {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            color: #0f172a;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .expert-badge i {
+            color: #4f46e5;
+        }
+
+        /* title cell */
+        .title-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .title-icon {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem;
+            border-radius: 10px;
+            color: #4f46e5;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .title-icon i {
+            font-size: 1rem;
+        }
+
+        /* details preview – truncated */
+        .details-preview {
+            max-width: 300px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(2px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* date badge */
+        .date-badge {
+            background: rgba(238, 242, 255, 0.5);
+            backdrop-filter: blur(4px);
+            color: #4f46e5;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .date-badge i {
+            font-size: 0.7rem;
+        }
+
+        /* empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #1e293b;
+            font-weight: 500;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        /* footer note (optional, matches previous pages) */
+        .footer-note {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 2rem;
+            color: #1e293b;
+            font-size: 0.9rem;
+            gap: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            padding-top: 1.5rem;
+        }
+
+        .footer-note i {
+            color: #4f46e5;
+        }
+
+        @media (max-width: 800px) {
+            body { padding: 1rem; }
+            .schemes-container { padding: 1.5rem; }
+            .header-left h1 { font-size: 1.8rem; }
+            .search-section { flex-direction: column; }
+            .action-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="schemes-container">
+
+    <!-- header (no export button) -->
+    <div class="schemes-header">
+        <div class="header-left">
+            <div class="icon">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div>
+                <h1>View Schemes</h1>
+                <div class="sub">
+                    <i class="fa-solid fa-circle"></i>
+                    Explore funding & support programs
+                </div>
+            </div>
+        </div>
+        <!-- export button removed as requested -->
+    </div>
+
+    <!-- search section with filter/reset (transparent) -->
+    <div class="search-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search schemes by title, expert or details...">
+        </div>
+
+    </div>
+
+    <!-- table card (transparent) -->
+    <div class="table-card">
+        <table class="schemes-table" id="schemesTable">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user-tie"></i> Expert</th>
+                    <th><i class="fas fa-heading"></i> Title</th>
+                    <th><i class="fas fa-align-left"></i> Details</th>
+                    <th><i class="fas fa-calendar"></i> Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>
+                        <span class="expert-badge">
+                            <i class="fas fa-user-circle"></i> {{ i.EXPERT.name }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="title-cell">
+                            <div class="title-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            {{ i.title }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="details-preview" title="{{ i.details }}">
+                            {{ i.details }}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="date-badge">
+                            <i class="far fa-calendar-alt"></i> {{ i.date|date:"d M Y" }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-state">
+                            <i class="fas fa-folder-open"></i>
+                            <p>No schemes available</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- subtle footer (matches doubt page) -->
+    <div class="footer-note">
+        <i class="fa-regular fa-lock-keyhole"></i>
+        <span>All schemes are verified by experts</span>
+    </div>
+
+</div>
+
+<script>
+    function filterTable() {
+        let input = document.getElementById("searchInput");
+        let filter = input.value.toUpperCase();
+        let table = document.getElementById("schemesTable");
+        let tr = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < tr.length; i++) { // skip header
+            let text = tr[i].textContent || tr[i].innerText;
+            if (text.toUpperCase().indexOf(filter) > -1) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+
+    function clearFilter() {
+        document.getElementById("searchInput").value = "";
+        filterTable();
+    }
+</script>
+
+</body>
+</html>

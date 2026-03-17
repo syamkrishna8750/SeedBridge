@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>view investor</title>
+</head>
+<body>
+<form>
+<table border="3px">
+    <tr>
+        <td>investor</td>
+        <td>title</td>
+        <td>detail</td>
+        <td>proposal</td>
+        <td>date</td>
+        <td>status</td>
+        <td colspan="2">action</td>
+    </tr>
+     {% for i in data %}
+    <tr>
+
+        <td>{{ i.INVESTOR.name }}</td>
+        <td>{{ i.title}}</td>
+        <td>{{ i.detail }}</td>
+        <td>{{ i.proposal }}</td>
+        <td>{{ i.date }}</td>
+        <td>{{ i.status }}</td>
+        <td colspan="2"><a href="">send request</a><br>
+
+    </tr>
+        {% endfor %}
+
+</table>
+</form>
+
+</body>
+</html>
+
+

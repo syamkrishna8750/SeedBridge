@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert | Add New Startup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* ===== STANDALONE UI STYLING ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #f8fafc;
+        }
+
+        .form-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            color: #1e293b;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 15px;
+        }
+
+        .btn-back {
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+            transform: translateX(-3px);
+        }
+
+        .nav-header h2 { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group { margin-bottom: 1.5rem; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #475569;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea { resize: vertical; min-height: 120px; }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-submit i { font-size: 1.1rem; }
+
+        .hint { font-size: 0.8rem; color: #94a3b8; margin-top: 5px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <div class="nav-header">
+            <button onclick="history.back()" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Add New Startup</h2>
+        </div>
+
+        <form action="/myapp/AddStartupPost/" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="ideas">Startup Idea Name</label>
+                <input type="text" name="ideas" id="ideas" required placeholder="e.g. EcoCharge Solutions">
+                <p class="hint">Keep it short and memorable.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="details">Detailed Description</label>
+                <textarea name="details" id="details" required placeholder="Explain the business model, target market, and problem being solved..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-rocket"></i>
+                Register Startup
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>

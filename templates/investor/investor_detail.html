@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>view reply</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:30px;
+}
+
+h2{
+    text-align:center;
+}
+
+form{
+    width:80%;
+    margin:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+table td, table th{
+    padding:10px;
+    text-align:center;
+    border:1px solid #ccc;
+}
+
+table tr:first-child{
+    background:#0d6efd;
+    color:white;
+    font-weight:bold;
+}
+
+table tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+.submit-btn{
+    margin-top:20px;
+    padding:10px 18px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#0b5ed7;
+}
+</style>
+
+</head>
+<body>
+
+<h2>investor details</h2>
+
+<form>
+
+<table border="3px">
+<tr>
+<td>slno</td>
+<td>investingcategory</td>
+<td>details</td>
+</tr>
+
+{% for i in data %}
+<tr>
+<td>{{ i.slno }}</td>
+<td>{{ i.investingcategory }}</td>
+<td>{{ i.details }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<center>
+<input type="submit" value="Submit" class="submit-btn">
+</center>
+
+</form>
+
+</body>
+</html>

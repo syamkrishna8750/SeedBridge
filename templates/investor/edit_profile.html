@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #e8ecf2 0%, #d9e0e9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        /* Glass card container */
+        .glass-container {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.2);
+            padding: 32px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #0f2a44;
+            text-align: center;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 16px;
+        }
+
+        /* Profile photo section */
+        .photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .profile-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.2);
+            background: #f0f4fa;
+        }
+
+        .photo-label {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            margin-top: 8px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.3);
+            padding: 4px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Form fields */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            font-size: 1rem;
+            color: #0b1e33;
+            outline: none;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        input[type="text"]:focus {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        input[type="text"]::placeholder {
+            color: #4a5e7a;
+            font-weight: 300;
+        }
+
+        /* Proof link styling */
+        .proof-wrapper {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 12px 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .proof-wrapper span {
+            font-weight: 500;
+            color: #1e3a5f;
+        }
+
+        .proof-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.4);
+            color: #0b57d0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .proof-link:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: #0a2c6d;
+            border-color: white;
+        }
+
+        .proof-link:focus {
+            outline: 3px solid rgba(11, 87, 208, 0.4);
+            outline-offset: 2px;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            background: rgba(15, 42, 68, 0.8);
+            backdrop-filter: blur(8px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 16px 24px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: rgba(15, 42, 68, 0.95);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px -8px rgba(0,0,0,0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:focus {
+            outline: 3px solid rgba(255, 255, 255, 0.5);
+            outline-offset: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .glass-container {
+                padding: 24px 18px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            input[type="text"] {
+                padding: 12px 16px;
+            }
+
+            .proof-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .proof-link {
+                align-self: stretch;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-container">
+    <h2>Edit Profile</h2>
+
+    <form method="post" action="/myapp/editprofile_post/">
+        {% csrf_token %}
+
+        <!-- Name field -->
+        <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" value="{{ data.name }}" placeholder="e.g. John Smith">
+        </div>
+
+        <!-- Profile photo display (non-editable) -->
+        <div class="photo-section">
+            <img src="{{ data.photo.url }}" alt="Profile photo" class="profile-photo">
+            <span class="photo-label">Current photo</span>
+        </div>
+
+        <!-- Qualification -->
+        <div class="form-group">
+            <label for="qualification">Qualification</label>
+            <input type="text" id="qualification" name="qualification" value="{{ data.qualification }}" placeholder="e.g. MBA, Engineering">
+        </div>
+
+        <!-- Industry -->
+        <div class="form-group">
+            <label for="industry">Industry</label>
+            <input type="text" id="industry" name="industry" value="{{ data.industry }}" placeholder="e.g. IT, Healthcare">
+        </div>
+
+        <!-- Proof (read-only link) -->
+        <div class="form-group">
+            <label>Proof document</label>
+            <div class="proof-wrapper">
+                <span>Current proof</span>
+                <a href="{{ data.proof.url }}" class="proof-link" target="_blank">📄 View proof</a>
+            </div>
+        </div>
+
+        <!-- Place -->
+        <div class="form-group">
+            <label for="place">Place</label>
+            <input type="text" id="place" name="place" value="{{ data.place }}" placeholder="e.g. New York">
+        </div>
+
+        <!-- Post -->
+        <div class="form-group">
+            <label for="post">Post</label>
+            <input type="text" id="post" name="post" value="{{ data.post }}" placeholder="e.g. Manager">
+        </div>
+
+        <!-- PIN -->
+        <div class="form-group">
+            <label for="pin">PIN code</label>
+            <input type="text" id="pin" name="pin" value="{{ data.pin }}" placeholder="e.g. 10001">
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="submit-btn">Save changes</button>
+    </form>
+</div>
+
+</body>
+</html>

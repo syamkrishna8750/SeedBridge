@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doubt resolution · Seedbridge</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter (professional & clean) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            /* deeper gradient to enhance transparency effect */
+            background: linear-gradient(145deg, #d9e0ed 0%, #c2cde5 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+            position: relative;
+        }
+
+        /* soft overlay for depth */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* main card – fully transparent with backdrop blur (frosted glass) */
+        .doubt-container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);  /* semi-transparent white */
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 32px;
+            box-shadow:
+                0 30px 60px -15px rgba(0, 20, 40, 0.3),
+                0 20px 40px -20px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem 2rem;
+            animation: fadeScale 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* header area */
+        .doubt-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-left .icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .header-left h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .header-left .sub {
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .header-left .sub i {
+            color: #4f46e5;
+            font-size: 0.75rem;
+        }
+
+        /* stats + button row */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .stats-badge {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(6px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .stats-badge i {
+            color: #4f46e5;
+            font-size: 1rem;
+        }
+
+        .stats-badge span {
+            background: rgba(255, 255, 255, 0.8);
+            color: #0f172a;
+            padding: 0.15rem 0.7rem;
+            border-radius: 40px;
+            margin-left: 0.3rem;
+            font-weight: 700;
+            backdrop-filter: blur(2px);
+        }
+
+        /* primary CTA – slightly more solid for contrast */
+        .btn-primary {
+            background: rgba(79, 70, 229, 0.85);
+            backdrop-filter: blur(6px);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 18px -6px rgba(0,0,0,0.2);
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary i {
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: rgba(67, 56, 202, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -8px rgba(0,0,0,0.3);
+        }
+
+        /* elegant table wrapper – transparent */
+        .table-wrapper {
+            background: transparent;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.5);
+            overflow: auto;
+            box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.15);
+            margin: 2rem 0 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+            font-size: 0.95rem;
+            background: transparent;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1.3rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            color: #1e293b;
+            vertical-align: middle;
+            background: transparent;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr {
+            transition: background 0.2s;
+            background: transparent;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(3px);
+        }
+
+        /* user / expert name styling */
+        .name-cell {
+            font-weight: 600;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .name-cell i {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .expert-name {
+            font-weight: 500;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .expert-name i {
+            color: #8b5cf6;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* doubt & reply text with transparent background */
+        .doubt-preview {
+            max-width: 260px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .doubt-preview i {
+            color: #4f46e5;
+            font-size: 0.8rem;
+        }
+
+        .reply-indicator {
+            max-width: 260px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(240, 253, 244, 0.6);
+            backdrop-filter: blur(4px);
+            color: #166534;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            border: 1px solid rgba(220, 252, 231, 0.7);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 2px 6px rgba(34,197,94,0.1);
+        }
+
+        .reply-indicator i {
+            color: #22c55e;
+        }
+
+        .no-reply {
+            max-width: 260px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            color: #475569;
+            font-style: italic;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px dashed rgba(255,255,255,0.6);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        }
+
+        .date-badge {
+            background: rgba(238, 242, 255, 0.6);
+            backdrop-filter: blur(4px);
+            color: #4f46e5;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(79,70,229,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .date-badge i {
+            font-size: 0.7rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #1e293b;
+            font-weight: 500;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        /* subtle footer */
+        .footer-note {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1.8rem;
+            color: #1e293b;
+            font-size: 0.9rem;
+            gap: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            padding-top: 1.5rem;
+        }
+
+        .footer-note i {
+            color: #4f46e5;
+        }
+
+        /* small back button row – transparent style */
+        .back-row {
+            display: flex;
+            justify-content: flex-start;
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 40px;
+            padding: 0.6rem 1.5rem;
+            color: #0f172a;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 10px -4px rgba(0,0,0,0.1);
+        }
+
+        .back-button i {
+            color: #4f46e5;
+            font-size: 0.9rem;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(255,255,255,0.8);
+            transform: translateX(-3px);
+            box-shadow: 0 8px 16px -8px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 800px) {
+            body { padding: 1rem; }
+            .doubt-container { padding: 1.5rem; }
+            .header-left h1 { font-size: 1.8rem; }
+            .header-actions { gap: 1rem; }
+            .stats-badge { padding: 0.5rem 1rem; }
+        }
+
+        [title] {
+            cursor: help;
+        }
+    </style>
+</head>
+<body>
+    <div class="doubt-container">
+        <!-- header -->
+        <div class="doubt-header">
+            <div class="header-left">
+                <div class="icon">
+                    <i class="fa-regular fa-message"></i>
+                </div>
+                <div>
+                    <h1>Doubt resolution</h1>
+                    <div class="sub">
+                        <i class="fa-solid fa-circle"></i>
+                        Track every question & reply
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="stats-badge">
+                    <i class="fa-regular fa-file-lines"></i> Total doubts
+                    <span>{{ data|length }}</span>
+                </div>
+                <a href="/myapp/user_ask_doubt/" class="btn-primary">
+                    <i class="fa-regular fa-pen-to-square"></i> Ask new doubt
+                </a>
+            </div>
+        </div>
+
+        <!-- table wrapper (transparent) -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Expert</th>
+                        <th>Doubt</th>
+                        <th>Reply</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>
+                            <div class="name-cell">
+                                <i class="fa-regular fa-circle-user"></i>
+                                {{ i.USER.name }}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="expert-name">
+                                <i class="fa-regular fa-user"></i>
+                                {{ i.EXPERT.name }}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="doubt-preview" title="{{ i.doubt }}">
+                                <i class="fa-regular fa-comment"></i>
+                                {{ i.doubt }}
+                            </div>
+                        </td>
+                        <td>
+                            {% if i.reply %}
+                            <div class="reply-indicator" title="{{ i.reply }}">
+                                <i class="fa-regular fa-check-circle"></i>
+                                {{ i.reply }}
+                            </div>
+                            {% else %}
+                            <div class="no-reply" title="No reply yet">
+                                <i class="fa-regular fa-clock"></i>
+                                Awaiting reply
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="date-badge">
+                                <i class="fa-regular fa-calendar"></i>
+                                {{ i.date }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <i class="fa-regular fa-message"></i>
+                            <div>No doubts have been asked yet</div>
+                            <div style="font-size:0.9rem; margin-top:0.3rem;">Use the "Ask new doubt" button to get started</div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- back button (transparent) -->
+        <div class="back-row">
+            <a href="/myapp/userdashboard/" class="back-button">
+                <i class="fa-regular fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- footer -->
+        <div class="footer-note">
+            <i class="fa-regular fa-lock-keyhole"></i>
+            <span>All conversations are private between you and the expert</span>
+        </div>
+    </div>
+</body>
+</html>

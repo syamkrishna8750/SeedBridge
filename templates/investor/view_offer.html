@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeedBridge | Funding Opportunities</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+margin:0;
+padding:40px;
+background-image:linear-gradient(rgba(15,23,42,0.92),rgba(15,23,42,0.92)),
+url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2070');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:#e2e8f0;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+h2{
+font-size:32px;
+font-weight:700;
+margin:0;
+}
+
+.subtitle{
+color:#94a3b8;
+font-size:14px;
+margin-top:5px;
+}
+
+.header-buttons{
+display:flex;
+gap:10px;
+}
+
+.add-btn{
+background:#3b82f6;
+color:white;
+padding:8px 16px;
+border-radius:8px;
+text-decoration:none;
+font-size:13px;
+font-weight:600;
+transition:0.3s;
+}
+
+.add-btn:hover{
+background:#2563eb;
+}
+
+.glass-card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:20px;
+overflow:hidden;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+text-align:left;
+padding:18px;
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase;
+color:#94a3b8;
+background:rgba(255,255,255,0.05);
+}
+
+td{
+padding:18px;
+border-top:1px solid rgba(255,255,255,0.05);
+font-size:14px;
+}
+
+tr:hover{
+background:rgba(255,255,255,0.04);
+}
+
+.sector{
+background:#1d4ed8;
+padding:4px 10px;
+border-radius:6px;
+font-size:12px;
+}
+
+.view-btn{
+background:#334155;
+color:white;
+padding:6px 14px;
+border-radius:8px;
+text-decoration:none;
+font-size:13px;
+transition:0.3s;
+}
+
+.view-btn:hover{
+background:#475569;
+}
+
+.status{
+padding:5px 12px;
+border-radius:6px;
+font-size:12px;
+font-weight:600;
+text-transform:capitalize;
+}
+
+.status.pending{
+background:#facc15;
+color:black;
+}
+
+.status.accepted{
+background:#22c55e;
+color:white;
+}
+
+.status.rejected{
+background:#ef4444;
+color:white;
+}
+
+/* back button */
+
+.back-container{
+text-align:center;
+margin-top:30px;
+}
+
+.back-btn{
+background:#3b82f6;
+color:white;
+padding:10px 22px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+.back-btn:hover{
+background:#2563eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div>
+<h2>Funding Opportunities</h2>
+<p class="subtitle">Review startup proposals and investor responses</p>
+</div>
+
+
+</div>
+
+
+<div class="glass-card">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Slno</th>
+<th>Startup Title</th>
+<th>Sector</th>
+<th>Full Details</th>
+<th>Proposal Terms</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ i.title }}</td>
+
+<td>
+<span class="sector">{{ i.sector|default:"Technology" }}</span>
+</td>
+
+<td>{{ i.details }}</td>
+
+<td>
+<a href="{{ i.proposal.url }}" target="_blank" class="view-btn">
+<i class="fa fa-file-pdf"></i> View PDF
+</a>
+</td>
+
+<td>{{ i.date }}</td>
+
+<td>
+<span class="status {{ i.status }}">
+{{ i.status }}
+</span>
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="7" style="text-align:center;padding:40px;color:#94a3b8;">
+No proposals available
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="back-container">
+<a href="/myapp/sendoffer/" class="back-btn">
+Add Offer
+</a>
+</div>
+    <div class="back-container">
+<a href="javascript:history.back()" class="back-btn">
+<i class="fa fa-arrow-left"></i> Back
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

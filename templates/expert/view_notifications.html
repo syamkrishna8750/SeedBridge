@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert | Notification Logs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* ===== STANDALONE NOTIFICATION UI ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== HEADER ===== */
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-info h2 { font-size: 1.5rem; color: #fff; display: flex; align-items: center; gap: 12px; }
+        .header-info h2 i { color: #f59e0b; }
+
+        .btn-group { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-back { background: rgba(255,255,255,0.1); color: #fff; }
+        .btn-back:hover { background: rgba(255,255,255,0.2); }
+
+        .btn-send { background: #2563eb; color: white; }
+        .btn-send:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        /* ===== NOTIFICATION LIST ===== */
+        .notif-feed { display: flex; flex-direction: column; gap: 1rem; }
+
+        .notif-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            gap: 20px;
+            color: #1e293b;
+            transition: 0.3s;
+            position: relative;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .notif-card:hover { transform: translateX(5px); background: #f8fafc; }
+
+        .notif-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .notif-body { flex-grow: 1; }
+
+        .notif-title { font-weight: 700; font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; }
+        .notif-details { font-size: 0.9rem; color: #64748b; line-height: 1.5; margin-bottom: 10px; }
+
+        .notif-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .delete-link {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .delete-link:hover { color: #ef4444; }
+
+        /* Empty State */
+        .empty {
+            text-align: center;
+            padding: 4rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 2px dashed rgba(255,255,255,0.1);
+        }
+
+        .badge {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-flex">
+            <div class="header-info">
+                <h2><i class="fas fa-bullhorn"></i> Sent History</h2>
+            </div>
+            <div class="btn-group">
+                <button onclick="history.back()" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <a href="/myapp/send_notification_get/" class="btn btn-send">
+                    <i class="fas fa-paper-plane"></i> Send New
+                </a>
+            </div>
+        </div>
+
+        <div class="notif-feed">
+            {% for i in data %}
+            <div class="notif-card">
+                <div class="notif-icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+
+                <div class="notif-body">
+                    <div class="notif-title">{{ i.notification }}</div>
+                    <div class="notif-details">{{ i.details }}</div>
+
+                    <div class="notif-meta">
+                        <span>
+                            <i class="far fa-calendar-alt"></i> {{ i.date|date:"M d, Y" }}
+                            <span style="margin: 0 8px; opacity: 0.3;">|</span>
+                            <span class="badge">#{{ forloop.counter }}</span>
+                        </span>
+
+                        <a href="/myapp/delete_notification/{{ i.id }}/"
+                           class="delete-link"
+                           onclick="return confirm('Remove this notification from logs?')">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty">
+                <i class="fas fa-bell-slash" style="font-size: 3rem; color: #475569; margin-bottom: 1rem;"></i>
+                <p style="color: #94a3b8;">No notifications have been broadcasted yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

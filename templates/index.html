@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seedbridge - Connect Investors & Startups</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2A5CAA;
+            --secondary-color: #00C897;
+            --accent-color: #FF6B6B;
+            --dark-color: #1A2B4C;
+            --light-color: #F8F9FA;
+            --gray-color: #6C757D;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --border-radius: 10px;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9fbfd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1E4A8C;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 92, 170, 0.3);
+        }
+
+        .btn-success {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #00A57A;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 200, 151, 0.3);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #E55A5A;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 43, 76, 0.85), rgba(26, 43, 76, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 160px 0 100px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: white;
+            padding: 80px 0;
+            box-shadow: var(--shadow);
+            margin-top: -30px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        /* Main Features Section */
+        .main-features {
+            padding: 100px 0;
+            background-color: var(--light-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray-color);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--gray-color);
+            margin-bottom: 25px;
+        }
+
+        /* Functionality Cards */
+        .functionality-cards {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .func-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .func-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .func-card.accent {
+            border-top-color: var(--accent-color);
+        }
+
+        .func-card.success {
+            border-top-color: var(--secondary-color);
+        }
+
+        .func-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .func-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            background-color: rgba(42, 92, 170, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .func-card.accent .func-icon {
+            color: var(--accent-color);
+            background-color: rgba(255, 107, 107, 0.1);
+        }
+
+        .func-card.success .func-icon {
+            color: var(--secondary-color);
+            background-color: rgba(0, 200, 151, 0.1);
+        }
+
+        .func-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .func-card p {
+            color: var(--gray-color);
+            margin-bottom: 25px;
+        }
+
+        .func-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 12px 20px;
+            background-color: rgba(42, 92, 170, 0.05);
+            border: none;
+            border-radius: var(--border-radius);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-btn:hover {
+            background-color: rgba(42, 92, 170, 0.15);
+            transform: translateX(5px);
+        }
+
+        .action-btn.accent {
+            color: var(--accent-color);
+            background-color: rgba(255, 107, 107, 0.05);
+        }
+
+        .action-btn.accent:hover {
+            background-color: rgba(255, 107, 107, 0.15);
+        }
+
+        .action-btn.success {
+            color: var(--secondary-color);
+            background-color: rgba(0, 200, 151, 0.05);
+        }
+
+        .action-btn.success:hover {
+            background-color: rgba(0, 200, 151, 0.15);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .modal h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            padding-right: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(42, 92, 170, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Startup Ideas Section */
+        .startup-ideas {
+            padding: 100px 0;
+            background-color: var(--light-color);
+        }
+
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .idea-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .idea-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .idea-content {
+            padding: 25px;
+        }
+
+        .idea-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background-color: rgba(42, 92, 170, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .idea-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .idea-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 140px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-seedling logo-icon"></i>
+                    Seedbridge
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#startup-ideas">Startup Ideas</a></li>
+                    <li><a href="#experts">Experts</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn btn-primary" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Bridging Visionary Startups with Strategic Investors</h1>
+            <p>Seedbridge is the premier platform connecting innovative startups with experienced investors. We facilitate meaningful connections that drive growth, innovation, and success.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-success" id="findInvestorBtn">
+                    <i class="fas fa-search-dollar"></i> Find Investors
+                </button>
+                <button class="btn btn-primary" id="postStartupBtn">
+                    <i class="fas fa-rocket"></i> Post Your Startup
+                </button>
+                <button class="btn btn-accent" id="exploreIdeasBtn">
+                    <i class="fas fa-lightbulb"></i> Explore Ideas
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="stat-number">5,280+</div>
+                    <div class="stat-text">Verified Investors</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-rocket stat-icon"></i>
+                    <div class="stat-number">3,450+</div>
+                    <div class="stat-text">Startups Funded</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-handshake stat-icon"></i>
+                    <div class="stat-number">$2.1B+</div>
+                    <div class="stat-text">Total Funding</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-line stat-icon"></i>
+                    <div class="stat-number">89%</div>
+                    <div class="stat-text">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Features Section -->
+    <section class="main-features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful Features for Growth</h2>
+                <p>Seedbridge provides all the tools you need to connect, collaborate, and grow your startup or investment portfolio.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-check feature-icon"></i>
+                    <h3>Verification System</h3>
+                    <p>Ensure credibility with our thorough investor and startup verification processes.</p>
+                    <button class="btn btn-outline verify-investor-btn">Verify Investor</button>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-pie feature-icon"></i>
+                    <h3>Smart Matching</h3>
+                    <p>Our AI-powered algorithm matches startups with the most suitable investors.</p>
+                    <button class="btn btn-primary" id="viewMatchesBtn">View Matches</button>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments feature-icon"></i>
+                    <h3>Expert Network</h3>
+                    <p>Connect with industry experts, mentors, and advisors for guidance.</p>
+                    <button class="btn btn-success" id="viewExpertsBtn">View Experts</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Functionality Cards -->
+    <section class="functionality-cards">
+        <div class="container">
+            <div class="section-title">
+                <h2>Platform Functionalities</h2>
+                <p>Access all the tools you need to manage your startup journey or investment portfolio</p>
+            </div>
+            <div class="cards-container">
+                <!-- Verification Card -->
+                <div class="func-card">
+                    <div class="func-card-header">
+                        <div class="func-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Verification</h3>
+                    </div>
+                    <p>Ensure trust and credibility in the Seedbridge community through our verification processes.</p>
+                    <div class="func-actions">
+                        <button class="action-btn verify-investor-btn">
+                            <span><i class="fas fa-user-tie"></i> Verify Investor</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="action-btn verify-user-btn">
+                            <span><i class="fas fa-user"></i> Verify User</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Community & Support Card -->
+                <div class="func-card accent">
+                    <div class="func-card-header">
+                        <div class="func-icon">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <h3>Community & Support</h3>
+                    </div>
+                    <p>Share feedback, report issues, and connect with our support team and community.</p>
+                    <div class="func-actions">
+                        <button class="action-btn accent" id="feedbackBtn">
+                            <span><i class="fas fa-comment"></i> Submit Feedback</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="action-btn accent" id="complaintBtn">
+                            <span><i class="fas fa-exclamation-triangle"></i> File Complaint</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Startup Resources Card -->
+                <div class="func-card success">
+                    <div class="func-card-header">
+                        <div class="func-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Startup Resources</h3>
+                    </div>
+                    <p>Explore innovative ideas, connect with experts, and access valuable startup resources.</p>
+                    <div class="func-actions">
+                        <button class="action-btn success" id="startupIdeasBtn">
+                            <span><i class="fas fa-brain"></i> Startup Ideas</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="action-btn success" id="viewExpertsBtn2">
+                            <span><i class="fas fa-user-tie"></i> View Experts</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Startup Ideas Section -->
+    <section class="startup-ideas" id="startup-ideas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trending Startup Ideas</h2>
+                <p>Explore innovative ideas that are capturing investor attention</p>
+            </div>
+            <div class="ideas-grid">
+                <div class="idea-card">
+                    <div class="idea-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="idea-content">
+                        <div class="idea-tags">
+                            <span class="tag">AI</span>
+                            <span class="tag">Healthcare</span>
+                            <span class="tag">Series A</span>
+                        </div>
+                        <h4>AI-Powered Diagnostic Tool</h4>
+                        <p>Revolutionary diagnostic platform using AI to detect diseases from medical imaging with 99% accuracy.</p>
+                        <div class="idea-stats">
+                            <span><i class="fas fa-eye"></i> 245 views</span>
+                            <span><i class="fas fa-heart"></i> 89 likes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-image" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="idea-content">
+                        <div class="idea-tags">
+                            <span class="tag">Sustainability</span>
+                            <span class="tag">Clean Tech</span>
+                            <span class="tag">Seed</span>
+                        </div>
+                        <h4>Plastic-to-Fuel Conversion</h4>
+                        <p>Innovative technology converting plastic waste into clean fuel, addressing both pollution and energy needs.</p>
+                        <div class="idea-stats">
+                            <span><i class="fas fa-eye"></i> 189 views</span>
+                            <span><i class="fas fa-heart"></i> 67 likes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="idea-card">
+                    <div class="idea-image" style="background-image: url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="idea-content">
+                        <div class="idea-tags">
+                            <span class="tag">FinTech</span>
+                            <span class="tag">Blockchain</span>
+                            <span class="tag">Series B</span>
+                        </div>
+                        <h4>Decentralized Finance Platform</h4>
+                        <p>Blockchain-based platform offering decentralized lending, borrowing, and investment opportunities.</p>
+                        <div class="idea-stats">
+                            <span><i class="fas fa-eye"></i> 312 views</span>
+                            <span><i class="fas fa-heart"></i> 102 likes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Verify Investor Modal -->
+    <div class="modal" id="verifyInvestorModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeVerifyInvestor">&times;</span>
+            <h2><i class="fas fa-user-check"></i> Verify Investor Profile</h2>
+            <form id="verifyInvestorForm">
+                <div class="form-group">
+                    <label for="investorName">Full Name</label>
+                    <input type="text" id="investorName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorEmail">Email Address</label>
+                    <input type="email" id="investorEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="investorCompany">Investment Firm / Company</label>
+                    <input type="text" id="investorCompany" class="form-control" placeholder="Name of your firm or company">
+                </div>
+                <div class="form-group">
+                    <label for="investmentFocus">Investment Focus Areas</label>
+                    <input type="text" id="investmentFocus" class="form-control" placeholder="e.g., Tech, Healthcare, FinTech">
+                </div>
+                <div class="form-group">
+                    <label for="verificationDocs">Verification Documents</label>
+                    <input type="file" id="verificationDocs" class="form-control" accept=".pdf,.jpg,.png">
+                    <small>Upload documents that verify your investor status (e.g., business license, accreditation certificate)</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                    <i class="fas fa-check-circle"></i> Submit Verification Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeFeedback">&times;</span>
+            <h2><i class="fas fa-comment"></i> Submit Feedback</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="feedbackType">Feedback Type</label>
+                    <select id="feedbackType" class="form-control" required>
+                        <option value="">Select feedback type</option>
+                        <option value="suggestion">Suggestion</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="praise">Praise</option>
+                        <option value="general">General Feedback</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackSubject">Subject</label>
+                    <input type="text" id="feedbackSubject" class="form-control" placeholder="Brief subject of your feedback" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackMessage">Your Feedback</label>
+                    <textarea id="feedbackMessage" class="form-control" placeholder="Please provide detailed feedback..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="feedbackEmail">Email (Optional for follow-up)</label>
+                    <input type="email" id="feedbackEmail" class="form-control" placeholder="Your email address">
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%; padding: 15px;">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div class="modal" id="complaintModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeComplaint">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> File a Complaint</h2>
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="complaintCategory">Complaint Category</label>
+                    <select id="complaintCategory" class="form-control" required>
+                        <option value="">Select category</option>
+                        <option value="user_conduct">User Conduct</option>
+                        <option value="technical_issue">Technical Issue</option>
+                        <option value="payment">Payment Problem</option>
+                        <option value="privacy">Privacy Concern</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="complaintSubject">Subject</label>
+                    <input type="text" id="complaintSubject" class="form-control" placeholder="Brief subject of your complaint" required>
+                </div>
+                <div class="form-group">
+                    <label for="complaintMessage">Complaint Details</label>
+                    <textarea id="complaintMessage" class="form-control" placeholder="Please provide detailed information about your complaint..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="complaintEmail">Your Email</label>
+                    <input type="email" id="complaintEmail" class="form-control" placeholder="Your email address for follow-up" required>
+                </div>
+                <div class="form-group">
+                    <label for="complaintEvidence">Evidence (Optional)</label>
+                    <input type="file" id="complaintEvidence" class="form-control" accept=".pdf,.jpg,.png,.doc">
+                    <small>Screenshots, documents, or other evidence to support your complaint</small>
+                </div>
+                <button type="submit" class="btn btn-accent" style="width: 100%; padding: 15px;">
+                    <i class="fas fa-paper-plane"></i> Submit Complaint
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Seedbridge</h3>
+                    <p>Connecting visionary startups with strategic investors since 2018. Our mission is to foster innovation and drive economic growth through meaningful connections.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#startup-ideas">Startup Ideas</a></li>
+                        <li><a href="#experts">Expert Network</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Investor Guide</a></li>
+                        <li><a href="#">Startup Handbook</a></li>
+                        <li><a href="#">Funding Strategies</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog & Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive, San Francisco, CA</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@seedbridge.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM PST</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Seedbridge. All rights reserved. | <a href="#" style="color: #aaa;">Privacy Policy</a> | <a href="#" style="color: #aaa;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const verifyInvestorModal = document.getElementById('verifyInvestorModal');
+        const feedbackModal = document.getElementById('feedbackModal');
+        const complaintModal = document.getElementById('complaintModal');
+        const closeVerifyInvestor = document.getElementById('closeVerifyInvestor');
+        const closeFeedback = document.getElementById('closeFeedback');
+        const closeComplaint = document.getElementById('closeComplaint');
+
+        // Buttons to open modals
+        const verifyInvestorBtns = document.querySelectorAll('.verify-investor-btn');
+        const verifyUserBtn = document.querySelector('.verify-user-btn');
+        const feedbackBtn = document.getElementById('feedbackBtn');
+        const complaintBtn = document.getElementById('complaintBtn');
+        const startupIdeasBtn = document.getElementById('startupIdeasBtn');
+        const viewExpertsBtns = document.querySelectorAll('[id^="viewExpertsBtn"]');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+
+        // Form elements
+        const verifyInvestorForm = document.getElementById('verifyInvestorForm');
+        const feedbackForm = document.getElementById('feedbackForm');
+        const complaintForm = document.getElementById('complaintForm');
+
+        // Open Verify Investor Modal
+        verifyInvestorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                verifyInvestorModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Open Feedback Modal
+        feedbackBtn.addEventListener('click', () => {
+            feedbackModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Open Complaint Modal
+        complaintBtn.addEventListener('click', () => {
+            complaintModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close Modals
+        closeVerifyInvestor.addEventListener('click', () => {
+            verifyInvestorModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        closeFeedback.addEventListener('click', () => {
+            feedbackModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        closeComplaint.addEventListener('click', () => {
+            complaintModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === verifyInvestorModal) {
+                verifyInvestorModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === feedbackModal) {
+                feedbackModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === complaintModal) {
+                complaintModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form Submission Handlers
+        verifyInvestorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const investorName = document.getElementById('investorName').value;
+            const investorEmail = document.getElementById('investorEmail').value;
+
+            // In a real application, you would send this data to a server
+            alert(`Thank you ${investorName}! Your verification request has been submitted. We will contact you at ${investorEmail} within 2 business days.`);
+            verifyInvestorModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            verifyInvestorForm.reset();
+        });
+
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedbackType = document.getElementById('feedbackType').value;
+            const feedbackSubject = document.getElementById('feedbackSubject').value;
+
+            alert(`Thank you for your ${feedbackType} feedback: "${feedbackSubject}". We appreciate your input and will review it carefully.`);
+            feedbackModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            feedbackForm.reset();
+        });
+
+        complaintForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const complaintCategory = document.getElementById('complaintCategory').value;
+            const complaintSubject = document.getElementById('complaintSubject').value;
+
+            alert(`We have received your ${complaintCategory} complaint: "${complaintSubject}". Our team will investigate and respond within 48 hours.`);
+            complaintModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            complaintForm.reset();
+        });
+
+        // Verify User Button
+        verifyUserBtn.addEventListener('click', () => {
+            alert("User verification process initiated. Please check your email for verification instructions.");
+        });
+
+        // Startup Ideas Button
+        startupIdeasBtn.addEventListener('click', () => {
+            window.location.href = "#startup-ideas";
+            // Smooth scroll to section
+            document.getElementById('startup-ideas').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // View Experts Buttons
+        viewExpertsBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert("Expert directory loading... This feature would display a list of industry experts available for consultation.");
+            });
+        });
+
+        // Login & Signup Buttons
+        loginBtn.addEventListener('click', () => {
+            alert("Login modal would open here. In a real application, this would show a login form.");
+        });
+
+        signupBtn.addEventListener('click', () => {
+            alert("Signup modal would open here. In a real application, this would show a registration form.");
+        });
+
+        // Other button functionalities
+        document.getElementById('findInvestorBtn').addEventListener('click', () => {
+            alert("Searching for investors... This feature would display a filtered list of investors based on your criteria.");
+        });
+
+        document.getElementById('postStartupBtn').addEventListener('click', () => {
+            alert("Startup submission form would open here. You could post your startup for investors to see.");
+        });
+
+        document.getElementById('exploreIdeasBtn').addEventListener('click', () => {
+            window.location.href = "#startup-ideas";
+            document.getElementById('startup-ideas').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('viewMatchesBtn').addEventListener('click', () => {
+            alert("Smart matching algorithm would display potential investor-startup matches here.");
+        });
+
+        // Update stats with animation
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + "+";
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + "+";
+                    }
+                }, 20);
+            });
+        }
+
+        // Initialize stats animation when page loads
+        window.addEventListener('load', animateStats);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

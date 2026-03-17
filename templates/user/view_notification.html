@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications · Seedbridge</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter (professional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #d9e0ed 0%, #c2cde5 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            color: #1e293b;
+            position: relative;
+        }
+
+        /* soft overlay for depth */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 32px;
+            box-shadow: 0 30px 60px -15px rgba(0, 20, 40, 0.3);
+            padding: 2.5rem 2rem;
+            animation: fadeScale 0.45s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* header */
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-info .icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 1.8rem;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .header-info h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .header-info .sub {
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .btn-back i {
+            color: #4f46e5;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateX(-3px);
+        }
+
+        /* filter tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn i {
+            color: #4f46e5;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(255,255,255,0.7);
+        }
+
+        .tab-btn.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .tab-btn.active i {
+            color: white;
+        }
+
+        /* notifications list */
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .notification-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px -10px rgba(0,0,0,0.1);
+        }
+
+        .notification-card:hover {
+            background: rgba(255, 255, 255, 0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 28px -12px rgba(0,0,0,0.2);
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .title-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .title-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(79, 70, 229, 0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 1.3rem;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .title-area h3 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+
+        .badge {
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: #1e293b;
+        }
+
+        .badge i {
+            color: #4f46e5;
+        }
+
+        .notification-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #334155;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .meta-item i {
+            color: #4f46e5;
+            font-size: 0.8rem;
+        }
+
+        .notification-content {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            color: #0f172a;
+            border-left: 3px solid #4f46e5;
+            border: 1px solid rgba(255,255,255,0.3);
+            line-height: 1.5;
+        }
+
+        .notification-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 1rem;
+        }
+
+        .expert-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #1e293b;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+
+        .expert-info i {
+            color: #4f46e5;
+        }
+
+        .read-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .status-badge i {
+            font-size: 0.75rem;
+        }
+
+
+
+        /* empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 24px;
+            border: 2px dashed rgba(255,255,255,0.4);
+            color: #1e293b;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        /* load more button */
+        .load-more {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-load {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 0.8rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-load i {
+            color: #4f46e5;
+        }
+
+        .btn-load:hover {
+            background: rgba(255, 255, 255, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* footer */
+        .footer-note {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            color: #1e293b;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+
+        .footer-item i {
+            color: #4f46e5;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .container { padding: 1.5rem; }
+            .header-flex { flex-direction: column; align-items: flex-start; }
+            .footer-note { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- header with back button (no dummy stats) -->
+        <div class="header-flex">
+            <div class="header-info">
+                <div class="icon">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+                <div>
+                    <h2>Notifications</h2>
+                    <div class="sub">
+                        <i class="fa-solid fa-circle"></i>
+                        Stay updated with expert activity
+                    </div>
+                </div>
+            </div>
+            <button onclick="history.back()" class="btn-back">
+                <i class="fa-regular fa-arrow-left"></i> Dashboard
+            </button>
+        </div>
+
+        <!-- filter tabs (cleaned) -->
+        <div class="filter-tabs">
+            <button class="tab-btn active"><i class="fa-regular fa-list"></i> All</button>
+        </div>
+
+        <!-- notifications list (dynamic, only actual data) -->
+        <div class="notifications-list">
+            {% for i in data %}
+            <div class="notification-card">
+                <div class="notification-header">
+                    <div class="title-area">
+                        <div class="title-icon">
+                            <i class="fa-regular fa-message"></i>
+                        </div>
+                        <h3>Notification</h3>
+                    </div>
+                    <!-- optional type badge (if you want to derive from data, else generic) -->
+                    <span class="badge"><i class="fa-regular fa-clock"></i> </span>
+                </div>
+
+                <div class="notification-meta">
+                    <span class="meta-item"><i class="fa-regular fa-user-tie"></i> {{ i.EXPERT.name }}</span>
+                    <span class="meta-item"><i class="fa-regular fa-calendar"></i> {{ i.date }}</span>
+                </div>
+
+                <div class="notification-content">
+                    {{ i.notification }}
+                </div>
+
+                <div class="notification-footer">
+                    <div class="expert-info">
+                        <i class="fa-regular fa-building"></i> {{ i.details }}
+                    </div>
+
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fa-regular fa-bell-slash"></i>
+                <h3>No notifications</h3>
+                <p>You're all caught up. New notifications will appear here.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- load more (only if needed, but kept minimal) -->
+        {% if data|length > 0 %}
+
+        {% endif %}
+
+        <!-- footer with real-time status (clean) -->
+        <div class="footer-note">
+            <span class="footer-item"><i class="fa-regular fa-bell"></i> Real-time updates</span>
+            <span class="footer-item"><i class="fa-regular fa-clock"></i> <span id="live-time">Just now</span></span>
+            <span class="footer-item"><i class="fa-regular fa-rotate"></i> Auto‑refresh</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // filter tabs simulation (UI only)
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    // In a real app you'd trigger filtering here
+                });
+            });
+
+            // update live time in footer
+            function updateTime() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('live-time').textContent = timeStr;
+            }
+            updateTime();
+            setInterval(updateTime, 1000);
+
+            // optional: mark as read could be added but not dummy
+        })();
+    </script>
+</body>
+</html>

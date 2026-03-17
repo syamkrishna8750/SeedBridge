@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Dashboard | SeedBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.9)),
+                        url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1950&q=80");
+            background-size: cover;
+            background-attachment: fixed; /* Keep background static */
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+        }
+
+        .glass:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Prevent content from hiding behind fixed header */
+        .content-wrapper {
+            padding-top: 100px;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-10 py-4">
+        <h1 class="text-2xl font-bold tracking-tight">🌱 SeedBridge</h1>
+
+        <div class="flex gap-4 items-center">
+            <span class="bg-white/10 px-4 py-2 rounded-full text-sm border border-white/10">
+                <i class="fas fa-user-circle mr-2 text-blue-400"></i>
+                {{ user.first_name|default:user.username }}
+            </span>
+
+            <a href="/myapp/login_get/"
+               class="bg-red-500/20 hover:bg-red-500/40 text-red-200 px-4 py-2 rounded-full transition text-sm font-medium">
+               <i class="fas fa-sign-out-alt mr-1"></i> Logout
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="content-wrapper">
+    <div class="max-w-7xl mx-auto px-10 mt-10 mb-10">
+        <h2 class="text-4xl font-bold mb-2">Expert Dashboard</h2>
+        <p class="text-slate-400">Welcome back, {{ user.first_name|default:"Expert" }}. Manage platform activities below.</p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
+
+        <a href="/myapp/view_ideas/" class="glass rounded-3xl p-6">
+            <i class="fas fa-rocket text-blue-400 text-3xl mb-4"></i>
+            <h3 class="text-xl font-semibold">Startup Ideas</h3>
+            <p class="text-slate-300 text-sm mt-2">Review and analyze startup submissions.</p>
+            <div class="mt-6 text-blue-400 text-sm font-medium">Open Portal →</div>
+        </a>
+
+        <a href="/myapp/view_scheme_get/" class="glass rounded-3xl p-6">
+            <i class="fas fa-hand-holding-usd text-green-400 text-3xl mb-4"></i>
+            <h3 class="text-xl font-semibold">Schemes</h3>
+            <p class="text-slate-300 text-sm mt-2">Manage funding schemes for startups.</p>
+            <div class="mt-6 text-green-400 text-sm font-medium">Open Portal →</div>
+        </a>
+
+        <a href="/myapp/view_doubt_get/" class="glass rounded-3xl p-6">
+            <i class="fas fa-question-circle text-yellow-400 text-3xl mb-4"></i>
+            <h3 class="text-xl font-semibold">Doubts & Reply</h3>
+            <p class="text-slate-300 text-sm mt-2">Answer startup queries and guide them.</p>
+            <div class="mt-6 text-yellow-400 text-sm font-medium">Open Portal →</div>
+        </a>
+
+        <a href="/myapp/ExpertViewNotification/" class="glass rounded-3xl p-6">
+            <i class="fas fa-bell text-purple-400 text-3xl mb-4"></i>
+            <h3 class="text-xl font-semibold">Notifications</h3>
+            <p class="text-slate-300 text-sm mt-2">Send updates to startups.</p>
+            <div class="mt-6 text-purple-400 text-sm font-medium">Open Portal →</div>
+        </a>
+
+        <a href="/myapp/expertview_startup/" class="glass rounded-3xl p-6">
+            <i class="fas fa-building text-pink-400 text-3xl mb-4"></i>
+            <h3 class="text-xl font-semibold">View Startup</h3>
+            <p class="text-slate-300 text-sm mt-2">Browse startups and chat with them.</p>
+            <div class="mt-6 text-pink-400 text-sm font-medium">Open Portal →</div>
+        </a>
+
+        <a href="/myapp/expertview_Investor/" class="glass rounded-3xl p-6">
+            <i class="fas fa-user-tie text-red-400 text-3xl mb-4"></i>
+            <h3 class="text-xl font-semibold">View Investor</h3>
+            <p class="text-slate-300 text-sm mt-2">Explore investor profiles and connect.</p>
+            <div class="mt-6 text-red-400 text-sm font-medium">Open Portal →</div>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
