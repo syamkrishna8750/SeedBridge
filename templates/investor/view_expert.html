@@ -23,11 +23,12 @@ body {
 <!-- HEADER -->
 <div class="flex justify-between items-center px-10 py-5 bg-white/10 backdrop-blur">
     <h1 class="text-xl font-bold">SeedBridge Network</h1>
-    <div class="space-x-6">
-        <a href="#" class="hover:text-blue-400">DIRECTORY</a>
-        <a href="#" class="hover:text-blue-400">PORTFOLIO</a>
-        <a href="#" class="bg-white/20 px-4 py-2 rounded-lg">SYSTEM STATS</a>
-    </div>
+
+    <!-- BACK BUTTON -->
+    <button onclick="history.back()"
+        class="bg-white text-black px-4 py-2 rounded-lg hover:bg-gray-200">
+        ← Back
+    </button>
 </div>
 
 <!-- TITLE -->
@@ -71,7 +72,6 @@ body {
 
         <!-- ACTIONS -->
         <div class="flex justify-between items-center mt-6">
-
 
             <!-- Chat -->
             <a href="/myapp/chat_with_user/{{ i.LOGIN.id }}/{{i.name}}"

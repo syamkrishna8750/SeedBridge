@@ -5,204 +5,517 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Dashboard | Seedbridge</title>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body{
-            min-height:100vh;
-            background:linear-gradient(rgba(15,23,42,0.85),rgba(30,41,59,0.8)),
-            url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');
-            background-size:cover;
-            color:white;
+        :root {
+            --sidebar-w:    240px;
+            --topbar-h:     62px;
+
+            --brand-xdark:  #0C2558;
+            --brand-dark:   #113680;
+            --brand:        #1A4FAD;
+            --brand-light:  #E8EFFC;
+
+            --surface:      rgba(255,255,255,0.10);
+            --surface-2:    rgba(255,255,255,0.06);
+            --border:       rgba(255,255,255,0.12);
+            --border-strong:rgba(255,255,255,0.20);
+
+            --text-white:     #FFFFFF;
+            --text-soft:      rgba(255,255,255,0.70);
+            --text-muted:     rgba(255,255,255,0.40);
+
+            --green:   #10B981; --green-bg: rgba(16,185,129,0.18);
+            --blue:    #60A5FA; --blue-bg:  rgba(96,165,250,0.18);
+            --amber:   #FBBF24; --amber-bg: rgba(251,191,36,0.18);
+            --purple:  #A78BFA; --purple-bg:rgba(167,139,250,0.18);
+            --coral:   #FB7185; --coral-bg: rgba(251,113,133,0.18);
+            --teal:    #2DD4BF; --teal-bg:  rgba(45,212,191,0.18);
+
+            --radius:    14px;
+            --radius-sm: 9px;
+            --radius-xs: 6px;
+            --shadow:       0 2px 12px rgba(0,0,0,0.18);
+            --shadow-hover: 0 8px 32px rgba(0,0,0,0.28);
+
+            --font-display: 'Syne', sans-serif;
+            --font-body:    'DM Sans', sans-serif;
         }
 
-        .header{
-            background:rgba(255,255,255,0.1);
-            backdrop-filter:blur(10px);
-            padding:1rem 2rem;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
+        body {
+            font-family: var(--font-body);
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg, rgba(0,0,0,0.88), rgba(5,10,20,0.84)),
+                url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text-white);
         }
 
-        .logo{
-            display:flex;
-            align-items:center;
-            gap:10px;
-            font-size:1.5rem;
-            font-weight:700;
+        /* ══ TOP BAR ══ */
+        .topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--topbar-h);
+            z-index: 200;
+            background: rgba(10,24,65,0.80);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-right: 1.75rem;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.25);
         }
 
-        .container{
-            max-width:1400px;
-            margin:2rem auto;
-            padding:0 2rem;
+        .topbar-brand {
+            width: var(--sidebar-w);
+            height: 100%;
+            display: flex; align-items: center; gap: 10px;
+            padding: 0 1.375rem;
+            background: rgba(8,22,60,0.60);
+            border-right: 1px solid var(--border);
+            text-decoration: none; flex-shrink: 0;
         }
 
-        /* WELCOME */
-        .welcome-card{
-            background:rgba(255,255,255,0.1);
-            backdrop-filter:blur(10px);
-            border-radius:20px;
-            padding:1.5rem 2rem;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            margin-bottom:2rem;
+        .brand-icon {
+            width: 30px; height: 30px;
+            background: var(--brand-light);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 14px; font-weight: 800;
+            color: var(--brand);
         }
 
-        .welcome-card h1{
-            font-size:1.8rem;
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 700;
+            color: #fff; letter-spacing: -0.01em;
         }
 
-        /* GRID */
-        .grid{
-            display:grid;
-            grid-template-columns:repeat(3,1fr);
-            gap:1.2rem;
+        .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+        .topbar-user {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 5px 14px 5px 8px;
+            font-size: 0.8125rem; font-weight: 500;
+            color: var(--text-soft);
         }
 
-        .card{
-            background:rgba(255,255,255,0.1);
-            padding:1.5rem;
-            border-radius:20px;
-            text-decoration:none;
-            color:white;
-            transition:0.3s;
+        .topbar-avatar {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: var(--brand-light); color: var(--brand);
+            font-size: 11px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
         }
 
-        .card:hover{
-            transform:translateY(-5px);
-            background:rgba(255,255,255,0.15);
+        .topbar-sep { width: 1px; height: 20px; background: var(--border); }
+
+        .topbar-logout {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-body);
+            font-size: 0.8rem; font-weight: 500;
+            padding: 6px 14px; border-radius: 8px;
+            text-decoration: none; cursor: pointer;
+            border: 1px solid rgba(255,100,100,0.25);
+            background: rgba(255,80,80,0.10);
+            color: #FFAAAA;
+            transition: background 0.15s, color 0.15s;
         }
 
-        .card-icon{
-            font-size:2rem;
-            margin-bottom:10px;
+        .topbar-logout:hover { background: rgba(255,80,80,0.22); color: #FFCCCC; }
+
+        /* ══ SHELL ══ */
+        .shell { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+        /* ══ SIDEBAR ══ */
+        .sidebar {
+            position: fixed;
+            top: var(--topbar-h); left: 0; bottom: 0;
+            width: var(--sidebar-w);
+            background: rgba(8,20,56,0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            overflow-y: auto; z-index: 100;
         }
 
-        .card h3{
-            font-size:1.2rem;
-            margin-bottom:5px;
+        .sb-section { padding: 1.25rem 0.75rem 0.5rem; }
+
+        .sb-label {
+            font-size: 0.6rem; font-weight: 700;
+            letter-spacing: 0.13em; text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 0 0.75rem; margin-bottom: 0.5rem;
         }
 
-        .card p{
-            font-size:0.9rem;
-            opacity:0.8;
+        .sb-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 12px; border-radius: 9px;
+            text-decoration: none;
+            font-size: 0.875rem; font-weight: 500;
+            color: var(--text-soft);
+            transition: background 0.15s, color 0.15s;
+            margin-bottom: 2px;
         }
 
-        @media(max-width:1000px){
-            .grid{grid-template-columns:repeat(2,1fr);}
+        .sb-link i { width: 17px; text-align: center; font-size: 0.875rem; flex-shrink: 0; }
+        .sb-link:hover { background: rgba(255,255,255,0.09); color: #fff; }
+        .sb-link.active { background: rgba(255,255,255,0.14); color: #fff; }
+
+        .sb-sep { height: 1px; background: var(--border); margin: 0.5rem 1.125rem; }
+
+        .sb-bottom { margin-top: auto; padding: 1rem 0.75rem 1.25rem; }
+
+        .sb-profile {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
         }
 
-        @media(max-width:600px){
-            .grid{grid-template-columns:1fr;}
+        .sb-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--brand-light); color: var(--brand);
+            font-size: 0.8125rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sb-profile-name { font-size: 0.8125rem; font-weight: 600; color: #fff; }
+        .sb-profile-role { font-size: 0.7rem; color: var(--text-muted); margin-top: 1px; }
+
+        /* ══ MAIN ══ */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1; min-width: 0;
+            padding: 2.25rem 2.25rem 3rem;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: #93C5FD;
+            background: rgba(147,197,253,0.14);
+            border: 1px solid rgba(147,197,253,0.22);
+            padding: 4px 11px; border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 800; letter-spacing: -0.03em;
+            color: #fff; line-height: 1.15; margin-bottom: 0.4rem;
+        }
+
+        .hero-meta {
+            display: flex; align-items: center; gap: 1.25rem;
+            margin-top: 0.5rem; flex-wrap: wrap;
+        }
+
+        .hero-date {
+            font-size: 0.8375rem; color: var(--text-soft);
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--green);
+            background: var(--green-bg);
+            border: 1px solid rgba(16,185,129,0.25);
+            padding: 4px 10px; border-radius: 999px;
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-size: 0.6875rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--text-muted); margin-bottom: 1rem;
+        }
+
+        /* ── CARD GRID ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+            animation: fadeUp 0.45s ease-out both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── PORTAL CARD ── */
+        .portal-card {
+            background: rgba(255,255,255,0.09);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: var(--radius);
+            padding: 1.625rem 1.5rem;
+            text-decoration: none; color: #fff;
+            display: flex; flex-direction: column;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.22s, transform 0.22s, background 0.22s, border-color 0.22s;
+            position: relative; overflow: hidden;
+        }
+
+        .portal-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+        }
+
+        .portal-card:hover {
+            box-shadow: var(--shadow-hover);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.26);
+            transform: translateY(-3px);
+        }
+
+        .card-icon-wrap {
+            width: 46px; height: 46px;
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.125rem;
+            margin-bottom: 1.125rem; flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #fff; margin-bottom: 0.375rem;
+        }
+
+        .card-desc {
+            font-size: 0.8125rem;
+            color: rgba(255,255,255,0.58);
+            line-height: 1.6; flex: 1;
+        }
+
+        .card-footer {
+            margin-top: 1.375rem;
+            display: flex; align-items: center;
+            justify-content: space-between;
+        }
+
+        .open-label { font-size: 0.75rem; font-weight: 600; opacity: 0.65; }
+
+        .arrow-icon {
+            width: 26px; height: 26px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.8);
+            transition: transform 0.18s, background 0.18s;
+        }
+
+        .portal-card:hover .arrow-icon {
+            transform: translate(2px, -2px);
+            background: rgba(255,255,255,0.22);
+        }
+
+        /* card colour themes */
+        .c-amber  .card-icon-wrap { background: var(--amber-bg);  color: var(--amber);  }
+        .c-amber  ::before { background: var(--amber); }
+
+        .c-blue   .card-icon-wrap { background: var(--blue-bg);   color: var(--blue);   }
+        .c-blue   ::before { background: var(--blue); }
+
+        .c-green  .card-icon-wrap { background: var(--green-bg);  color: var(--green);  }
+        .c-green  ::before { background: var(--green); }
+
+        .c-purple .card-icon-wrap { background: var(--purple-bg); color: var(--purple); }
+        .c-purple ::before { background: var(--purple); }
+
+        .c-coral  .card-icon-wrap { background: var(--coral-bg);  color: var(--coral);  }
+        .c-coral  ::before { background: var(--coral); }
+
+        /* Responsive */
+        @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 680px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 1.25rem; }
+            .card-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<div class="header">
-    <div class="logo">
-        <i class="fas fa-seedling"></i> Seedbridge
-    </div>
-
-    <a href="/myapp/login_get/" style="color:white;text-decoration:none;">
-        <i class="fas fa-sign-out-alt"></i> Logout
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+    <a href="#" class="topbar-brand">
+        <div class="brand-icon">S</div>
+        <span class="brand-name">SeedBridge</span>
     </a>
-</div>
 
-<div class="container">
+    <div class="topbar-right">
+        <div class="topbar-user">
+            <div class="topbar-avatar">{{ user_name|first|upper }}</div>
+            {{ user_name }}
+        </div>
+        <div class="topbar-sep"></div>
+        <a href="/myapp/login_get/" class="topbar-logout">
+            <i class="fas fa-sign-out-alt" style="font-size:11px;"></i>
+            Logout
+        </a>
+    </div>
+</header>
 
-    <!-- ✅ WELCOME HEADER -->
-    <div class="welcome-card">
-        <div>
-            <h1>👋 Welcome, {{ user_name }}</h1>
-            <p>{{ now|date:"l, F j, Y" }}</p>
+<div class="shell">
 
-            <!-- 🔥 USER NAME DISPLAY -->
-            <div style="margin-top:10px;font-size:16px;color:#cbd5f5;">
-                Logged in as: <b style="color:#10b981;">{{ user_name }}</b>
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
+
+        <div class="sb-section">
+            <div class="sb-label">Dashboard</div>
+            <a href="#" class="sb-link active">
+                <i class="fas fa-th-large"></i>
+                Overview
+            </a>
+        </div>
+
+        <div class="sb-sep"></div>
+
+        <div class="sb-section">
+            <div class="sb-label">My Workspace</div>
+
+            <a href="/myapp/view_skill/" class="sb-link">
+                <i class="fas fa-tools"></i>
+                Skills
+            </a>
+            <a href="/myapp/viewscheme/" class="sb-link">
+                <i class="fas fa-file-alt"></i>
+                Schemes
+            </a>
+            <a href="/myapp/viewNotification/" class="sb-link">
+                <i class="fas fa-bell"></i>
+                Notifications
+            </a>
+            <a href="/myapp/viewideas/" class="sb-link">
+                <i class="fas fa-lightbulb"></i>
+                My Ideas
+            </a>
+            <a href="/myapp/view_reply/" class="sb-link">
+                <i class="fas fa-exclamation-triangle"></i>
+                Complaint
+            </a>
+        </div>
+
+        <div class="sb-bottom">
+            <div class="sb-profile">
+                <div class="sb-avatar">{{ user_name|first|upper }}</div>
+                <div>
+                    <div class="sb-profile-name">{{ user_name }}</div>
+                    <div class="sb-profile-role">Startup</div>
+                </div>
             </div>
         </div>
 
-        <div style="background:rgba(255,255,255,0.1);padding:10px 20px;border-radius:50px;">
-            <i class="fas fa-user"></i> {{ user_name }}
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main class="main">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="eyebrow">
+                <i class="fas fa-seedling" style="font-size:9px;"></i>
+                Startup Dashboard
+            </div>
+            <h1 class="hero-title">👋 Welcome, {{ user_name }}</h1>
+            <div class="hero-meta">
+                <span class="hero-date">
+                    <i class="far fa-calendar-alt"></i>
+                    {{ now|date:"l, F j, Y" }}
+                </span>
+                <span class="hero-badge">
+                    <i class="fas fa-circle" style="font-size:7px;"></i>
+                    Active
+                </span>
+            </div>
+        </section>
+
+        <!-- Core Portals -->
+        <div class="section-label">Core Portals</div>
+        <div class="card-grid">
+
+            <a href="/myapp/view_recommendation_get/" class="portal-card c-amber">
+                <div class="card-icon-wrap"><i class="fas fa-chart-bar"></i></div>
+                <div class="card-title">Recommendation</div>
+                <div class="card-desc">View AI-powered startup suggestions tailored to your profile.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+            <a href="/myapp/view_offers/" class="portal-card c-green">
+                <div class="card-icon-wrap"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="card-title">Offers</div>
+                <div class="card-desc">Review and respond to investor offers sent to your startup.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+            <a href="/myapp/viewrequest_status/" class="portal-card c-blue">
+                <div class="card-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="card-title">Status</div>
+                <div class="card-desc">Track the status of your funding and partnership requests.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+            <a href="/myapp/viewinvestor/" class="portal-card c-purple">
+                <div class="card-icon-wrap"><i class="fas fa-user-tie"></i></div>
+                <div class="card-title">View Investor</div>
+                <div class="card-desc">Explore investor profiles and connect with potential backers.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+            <a href="/myapp/userviewexpert/" class="portal-card c-coral">
+                <div class="card-icon-wrap"><i class="fas fa-user-graduate"></i></div>
+                <div class="card-title">View Expert</div>
+                <div class="card-desc">Explore expert profiles and get guidance for your startup.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
         </div>
-    </div>
 
-    <!-- GRID -->
-    <div class="grid">
-
-        <a href="/myapp/view_skill/" class="card">
-            <div class="card-icon">🛠</div>
-            <h3>Skills</h3>
-            <p>Manage your startup skills</p>
-        </a>
-
-        <a href="/myapp/viewscheme/" class="card">
-            <div class="card-icon">📑</div>
-            <h3>Schemes</h3>
-            <p>View available schemes</p>
-        </a>
-
-
-        <a href="/myapp/viewNotification/" class="card">
-            <div class="card-icon">🔔</div>
-            <h3>Notification</h3>
-            <p>Check updates</p>
-        </a>
-
-        <a href="/myapp/view_recommendation_get/" class="card">
-            <div class="card-icon">📊</div>
-            <h3>Recommendation</h3>
-            <p>View suggestions</p>
-        </a>
-
-        <a href="/myapp/viewideas/" class="card">
-            <div class="card-icon">💡</div>
-            <h3>My Ideas</h3>
-            <p>Manage ideas</p>
-        </a>
-
-        <a href="/myapp/view_offers/" class="card">
-            <div class="card-icon">📨</div>
-            <h3>Offers</h3>
-            <p>Investor offers</p>
-        </a>
-
-        <a href="/myapp/viewrequest_status/" class="card">
-            <div class="card-icon">📌</div>
-            <h3>Status</h3>
-            <p>Track requests</p>
-        </a>
-
-        <a href="/myapp/viewinvestor/" class="card">
-            <div class="card-icon">👁</div>
-            <h3>View Investor</h3>
-            <p>Explore investors</p>
-        </a>
-
-        <a href="/myapp/userviewexpert/" class="card">
-            <div class="card-icon">👨‍💼</div>
-            <h3>View Expert</h3>
-            <p>Explore experts</p>
-        </a>
-
-        <a href="/myapp/view_reply/" class="card">
-            <div class="card-icon">⚠</div>
-            <h3>Complaint</h3>
-            <p>View replies</p>
-        </a>
-
-    </div>
-
+    </main>
 </div>
 
 </body>

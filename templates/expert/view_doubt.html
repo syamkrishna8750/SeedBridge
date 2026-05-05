@@ -5,121 +5,522 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expert | Doubt Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* ===== STANDALONE UI STYLING ===== */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --topbar-h:      60px;
+
+            --brand-xdark:   #0C2558;
+            --brand-dark:    #113680;
+            --brand:         #1A4FAD;
+            --brand-light:   #E8EFFC;
+
+            --bg:            #EEF2F8;
+            --surface:       #FFFFFF;
+            --surface-2:     #F4F7FC;
+            --border:        rgba(0,0,0,0.08);
+            --border-strong: rgba(0,0,0,0.13);
+
+            --text-primary:   #0E1B35;
+            --text-secondary: #4A5778;
+            --text-muted:     #8895B3;
+
+            --amber:   #8B5700; --amber-bg:  #FEF3DC; --amber-border: rgba(139,87,0,0.18);
+            --purple:  #4F3DB5; --purple-bg: #EEEDFE; --purple-border: rgba(79,61,181,0.18);
+            --green:   #1E7A4A; --green-bg:  #E4F5EC; --green-border: rgba(30,122,74,0.18);
+            --blue:    #1654BE; --blue-bg:   #E6EEFB;
+
+            --radius:    14px;
+            --radius-sm: 9px;
+            --radius-xs: 6px;
+            --shadow:       0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.05);
+            --shadow-hover: 0 6px 24px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.05);
+
+            --font-display: 'Syne', sans-serif;
+            --font-body:    'DM Sans', sans-serif;
+        }
 
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text-primary);
             min-height: 100vh;
-            padding: 2rem;
-            color: #f8fafc;
         }
 
-        .container { max-width: 1000px; margin: 0 auto; animation: fadeIn 0.5s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* ===== HEADER ===== */
-        .header-flex {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;
-            background: rgba(255, 255, 255, 0.05); padding: 1.5rem 2rem; border-radius: 20px;
-            backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .header-info h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 12px; }
-        .header-info h2 i { color: #818cf8; }
-
-        .btn-back {
-            padding: 0.7rem 1.2rem; background: rgba(255,255,255,0.1); color: #fff;
-            border-radius: 10px; text-decoration: none; font-weight: 600; border: none; cursor: pointer;
+        /* ══ TOP BAR ══ */
+        .topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--topbar-h);
+            z-index: 200;
+            background: var(--brand-xdark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.75rem;
+            box-shadow: 0 2px 14px rgba(12,37,88,0.30);
         }
 
-        /* ===== DOUBT CARDS ===== */
-        .doubt-list { display: flex; flex-direction: column; gap: 1.5rem; }
+        .topbar-brand {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 30px; height: 30px;
+            background: var(--brand-light);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 14px; font-weight: 800;
+            color: var(--brand);
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 700;
+            color: #fff; letter-spacing: -0.01em;
+        }
+
+        .topbar-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-body);
+            font-size: 0.8rem; font-weight: 500;
+            padding: 6px 13px; border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.78);
+            cursor: pointer; text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .topbar-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+        /* ══ PAGE ══ */
+        .page {
+            padding: calc(var(--topbar-h) + 2rem) 2.25rem 3rem;
+            max-width: 860px;
+            margin: 0 auto;
+            animation: fadeUp 0.4s ease-out both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ══ PAGE HEADER ══ */
+        .page-header {
+            display: flex; align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem; flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--purple); background: var(--purple-bg);
+            padding: 4px 11px; border-radius: 999px;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800; letter-spacing: -0.03em;
+            color: var(--text-primary); line-height: 1.15;
+        }
+
+        .page-sub {
+            font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;
+        }
+
+        .hdr-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-family: var(--font-body);
+            font-size: 0.875rem; font-weight: 600;
+            padding: 9px 18px; border-radius: var(--radius-sm);
+            background: var(--surface); color: var(--text-secondary);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow);
+            cursor: pointer; text-decoration: none;
+            transition: background 0.18s, color 0.18s;
+        }
+
+        .hdr-btn:hover { background: var(--surface-2); color: var(--text-primary); }
+
+        /* ══ DOUBT LIST ══ */
+        .doubt-list { display: flex; flex-direction: column; gap: 1.125rem; }
+
+        /* ══ DOUBT CARD ══ */
         .doubt-card {
-            background: white; border-radius: 20px; padding: 1.5rem; color: #1e293b;
-            display: flex; flex-direction: column; gap: 15px; transition: 0.3s;
-            border-left: 6px solid #818cf8; position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: box-shadow 0.22s, transform 0.22s, border-color 0.22s;
         }
 
-        .user-info { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #4338ca; font-size: 0.9rem; }
-        .doubt-text { font-size: 1.1rem; font-weight: 500; color: #0f172a; line-height: 1.5; }
-
-        /* REPLY SECTION */
-        .reply-box {
-            background: #f8fafc; padding: 1rem; border-radius: 12px; border: 1px solid #e2e8f0;
-            font-size: 0.95rem; color: #475569; position: relative;
+        .doubt-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
         }
-        .reply-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; margin-bottom: 5px; display: block; }
 
-        .status-pending { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; padding: 10px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+        /* card top strip — pending = amber, replied = green */
+        .doubt-card.pending  { border-top: 3px solid var(--amber);  }
+        .doubt-card.replied  { border-top: 3px solid var(--green);  }
+
+        /* card body */
+        .card-body { padding: 1.375rem 1.5rem; }
+
+        /* user row */
+        .user-row {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem; flex-wrap: wrap;
+            margin-bottom: 0.875rem;
+        }
+
+        .user-tag {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--purple-bg);
+            color: var(--purple);
+            border: 1px solid var(--purple-border);
+            padding: 4px 11px; border-radius: var(--radius-xs);
+            font-size: 0.8125rem; font-weight: 600;
+        }
+
+        .user-tag i { font-size: 0.75rem; }
+
+        .date-chip {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: 0.78rem; font-weight: 500;
+            color: var(--text-muted);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            padding: 4px 10px; border-radius: var(--radius-xs);
+        }
+
+        .date-chip i { font-size: 0.7rem; }
+
+        /* doubt text */
+        .doubt-text {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0.875rem 1rem;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+
+        /* ── PENDING STATE ── */
+        .status-pending {
+            display: flex; align-items: center;
+            justify-content: space-between; gap: 0.75rem;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1rem;
+        }
+
+        .pending-label {
+            display: flex; align-items: center; gap: 7px;
+            font-size: 0.8125rem; font-weight: 600;
+            color: var(--amber);
+        }
+
+        .pending-label i { font-size: 0.75rem; }
 
         .btn-reply {
-            background: #4338ca; color: white; padding: 8px 16px; border-radius: 8px;
-            text-decoration: none; font-weight: 600; font-size: 0.85rem; border: none; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--purple); color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.8125rem; font-weight: 600;
+            padding: 7px 15px; border-radius: var(--radius-xs);
+            border: none; cursor: pointer; text-decoration: none;
+            transition: background 0.15s;
+            flex-shrink: 0;
         }
 
-        /* ===== MODAL STYLING ===== */
+        .btn-reply:hover { background: #3B2EA0; }
+
+        /* ── REPLIED STATE ── */
+        .reply-box {
+            background: var(--green-bg);
+            border: 1px solid var(--green-border);
+            border-radius: var(--radius-sm);
+            padding: 0.875rem 1rem;
+        }
+
+        .reply-label {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--green); margin-bottom: 0.5rem;
+        }
+
+        .reply-label i { font-size: 0.65rem; }
+
+        .reply-text {
+            font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;
+        }
+
+        /* ══ EMPTY STATE ══ */
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 60px; height: 60px;
+            background: var(--surface-2);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.375rem; color: var(--text-muted);
+            margin: 0 auto 1.25rem;
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.0625rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 0.375rem;
+        }
+
+        .empty-state p { font-size: 0.875rem; color: var(--text-muted); }
+
+        /* ══ MODAL ══ */
         .modal {
-            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center;
+            display: none;
+            position: fixed; z-index: 1000;
+            inset: 0;
+            background: rgba(12,37,88,0.55);
+            backdrop-filter: blur(6px);
+            align-items: center; justify-content: center;
         }
+
         .modal-content {
-            background: white; width: 90%; max-width: 500px; padding: 2rem; border-radius: 24px;
-            color: #1e293b; animation: zoomIn 0.3s ease;
+            background: var(--surface);
+            width: 90%; max-width: 500px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(12,37,88,0.25);
+            overflow: hidden;
+            animation: zoomIn 0.25s ease both;
         }
-        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-        textarea { width: 100%; padding: 1rem; border-radius: 12px; border: 2px solid #e2e8f0; margin: 1rem 0; font-size: 1rem; height: 120px; resize: none; }
-        textarea:focus { outline: none; border-color: #818cf8; }
-        .modal-btns { display: flex; gap: 10px; }
-        .btn-submit { background: #4338ca; color: white; border: none; padding: 12px; border-radius: 10px; flex: 2; font-weight: 700; cursor: pointer; }
-        .btn-cancel { background: #f1f5f9; color: #64748b; border: none; padding: 12px; border-radius: 10px; flex: 1; font-weight: 600; cursor: pointer; }
+        @keyframes zoomIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
 
+        .modal-header {
+            padding: 1.375rem 1.5rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.125rem; font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        #modalDoubtTitle {
+            font-size: 0.8375rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .modal-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+        textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--surface-2);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            height: 130px;
+            resize: none;
+            margin-bottom: 1rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(79,61,181,0.1);
+        }
+
+        .modal-btns { display: flex; gap: 8px; }
+
+        .btn-cancel {
+            flex: 1;
+            font-family: var(--font-body);
+            font-size: 0.875rem; font-weight: 600;
+            padding: 10px;
+            border-radius: var(--radius-xs);
+            background: var(--surface-2);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-cancel:hover { background: var(--border); color: var(--text-primary); }
+
+        .btn-submit {
+            flex: 2;
+            font-family: var(--font-body);
+            font-size: 0.875rem; font-weight: 700;
+            padding: 10px;
+            border-radius: var(--radius-xs);
+            background: var(--purple); color: #fff;
+            border: none; cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-submit:hover { background: #3B2EA0; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .page { padding: calc(var(--topbar-h) + 1.25rem) 1.25rem 2rem; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .status-pending { flex-direction: column; align-items: flex-start; }
+        }
     </style>
 </head>
+
 <body>
 
-    <div class="container">
-        <div class="header-flex">
-            <div class="header-info">
-                <h2><i class="fas fa-comments"></i> Doubt Portal</h2>
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+    <a href="#" class="topbar-brand">
+        <div class="brand-icon">S</div>
+        <span class="brand-name">SeedBridge</span>
+    </a>
+
+    <button onclick="history.back()" class="topbar-btn">
+        <i class="fas fa-arrow-left" style="font-size:11px;"></i>
+        Back
+    </button>
+</header>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <div class="page-eyebrow">
+                <i class="fas fa-comments" style="font-size:9px;"></i>
+                Expert Panel
             </div>
-            <button onclick="history.back()" class="btn-back"><i class="fas fa-arrow-left"></i> Back</button>
+            <h1 class="page-title">Doubt Portal</h1>
+            <p class="page-sub">Review and respond to startup queries</p>
         </div>
 
-        <div class="doubt-list">
-            {% for i in data %}
-            <div class="doubt-card">
-                <div class="user-info">
-                    <i class="fas fa-user-circle"></i> {{ i.USER.name }} | <span style="color: #94a3b8; font-weight: 400;">{{ i.date }}</span>
+        <button onclick="history.back()" class="hdr-btn">
+            <i class="fas fa-arrow-left" style="font-size:12px;"></i>
+            Back
+        </button>
+    </div>
+
+    <!-- Doubt List -->
+    <div class="doubt-list">
+        {% for i in data %}
+
+        {% if i.reply == "pending" or i.reply == "" %}
+        <div class="doubt-card pending">
+        {% else %}
+        <div class="doubt-card replied">
+        {% endif %}
+
+            <div class="card-body">
+
+                <!-- User + Date -->
+                <div class="user-row">
+                    <span class="user-tag">
+                        <i class="fas fa-user-circle"></i>
+                        {{ i.USER.name }}
+                    </span>
+                    <span class="date-chip">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ i.date }}
+                    </span>
                 </div>
 
-                <div class="doubt-text">"{{ i.doubt }}"</div>
+                <!-- Doubt Text -->
+                <div class="doubt-text">{{ i.doubt }}</div>
 
+                <!-- Reply or Pending -->
                 {% if i.reply == "pending" or i.reply == "" %}
                 <div class="status-pending">
-                    <span><i class="fas fa-clock"></i> Awaiting your response...</span>
-                    <button class="btn-reply" onclick="openReplyModal('{{ i.id }}', '{{ i.doubt }}')">Reply Now</button>
+                    <span class="pending-label">
+                        <i class="fas fa-clock"></i>
+                        Awaiting your response
+                    </span>
+                    <button class="btn-reply" onclick="openReplyModal('{{ i.id }}', '{{ i.doubt }}')">
+                        <i class="fas fa-reply" style="font-size:11px;"></i>
+                        Reply Now
+                    </button>
                 </div>
                 {% else %}
                 <div class="reply-box">
-                    <span class="reply-label">Your Response</span>
-                    {{ i.reply }}
+                    <div class="reply-label">
+                        <i class="fas fa-check-circle"></i>
+                        Your Response
+                    </div>
+                    <div class="reply-text">{{ i.reply }}</div>
                 </div>
                 {% endif %}
+
             </div>
-            {% empty %}
-            <p style="text-align: center; color: #94a3b8; padding: 3rem;">No doubts recorded yet.</p>
-            {% endfor %}
         </div>
+
+        {% empty %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-inbox"></i>
+            </div>
+            <h3>No Doubts Yet</h3>
+            <p>No doubts recorded yet. Check back later.</p>
+        </div>
+        {% endfor %}
     </div>
 
-    <div id="replyModal" class="modal">
-        <div class="modal-content">
-            <h3 id="modalDoubtTitle" style="margin-bottom: 0.5rem; font-size: 1rem; color: #64748b; font-style: italic;"></h3>
-            <h2 style="color: #0f172a;">Expert Reply</h2>
+</div>
 
+<!-- ══ REPLY MODAL ══ -->
+<div id="replyModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Expert Reply</h2>
+            <span id="modalDoubtTitle"></span>
+        </div>
+
+        <div class="modal-body">
             <form action="/myapp/ReplyDoubtPost/" method="POST">
                 {% csrf_token %}
                 <input type="hidden" name="doubt_id" id="doubt_id">
@@ -131,28 +532,29 @@
                 </div>
             </form>
         </div>
+
     </div>
+</div>
 
-    <script>
-        const modal = document.getElementById("replyModal");
-        const doubtIdInput = document.getElementById("doubt_id");
-        const doubtTitle = document.getElementById("modalDoubtTitle");
+<script>
+    const modal = document.getElementById("replyModal");
+    const doubtIdInput = document.getElementById("doubt_id");
+    const doubtTitle = document.getElementById("modalDoubtTitle");
 
-        function openReplyModal(id, text) {
-            doubtIdInput.value = id;
-            doubtTitle.innerText = '"' + text + '"';
-            modal.style.display = "flex";
-        }
+    function openReplyModal(id, text) {
+        doubtIdInput.value = id;
+        doubtTitle.innerText = '"' + text + '"';
+        modal.style.display = "flex";
+    }
 
-        function closeModal() {
-            modal.style.display = "none";
-        }
+    function closeModal() {
+        modal.style.display = "none";
+    }
 
-        // Close if clicked outside
-        window.onclick = function(event) {
-            if (event.target == modal) closeModal();
-        }
-    </script>
+    window.onclick = function(event) {
+        if (event.target == modal) closeModal();
+    }
+</script>
 
 </body>
 </html>

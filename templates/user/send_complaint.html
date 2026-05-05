@@ -2,466 +2,490 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Send Complaint · Seedbridge</title>
-    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font: Inter (professional, clean) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:            #0f1117;
+            --surface:       #181c27;
+            --surface-hover: #1e2335;
+            --border:        rgba(255,255,255,0.07);
+            --border-hover:  rgba(255,255,255,0.14);
+            --text-primary:  #eef0f6;
+            --text-secondary:#8b91a8;
+            --text-muted:    #555b74;
+            --accent:        #4f7df0;
+            --accent-dim:    rgba(79,125,240,0.12);
+            --accent-glow:   rgba(79,125,240,0.25);
+            --amber:         #fbbf24;
+            --amber-dim:     rgba(251,191,36,0.1);
+            --green:         #34d399;
+            --green-dim:     rgba(52,211,153,0.1);
+            --divider:       rgba(255,255,255,0.05);
+            --pill-r:        999px;
+            --r:             14px;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(145deg, #e6ecf5 0%, #d0d9e8 100%);
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
             position: relative;
         }
 
-        /* soft light overlay for depth */
+        /* grid texture */
         body::before {
             content: '';
-            position: absolute;
+            position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.3) 0%, transparent 55%);
+            background-image:
+                linear-gradient(rgba(79,125,240,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79,125,240,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
             pointer-events: none;
+            z-index: 0;
         }
 
-        /* main card – transparent, frosted glass */
+        /* ambient glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(79,125,240,0.07) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Card ───────────────────────────── */
         .complaint-card {
-            max-width: 620px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 40px;
-            box-shadow: 0 35px 65px -20px rgba(0, 20, 40, 0.3);
-            padding: 2.5rem 2.5rem;
-            animation: fadeIn 0.5s ease-out;
-            border: 1px solid rgba(255, 255, 255, 0.45);
             position: relative;
-            z-index: 10;
+            z-index: 1;
+            width: 100%;
+            max-width: 580px;
+            background: var(--surface);
+            border: 1px solid var(--border-hover);
+            border-radius: 20px;
+            padding: 40px;
+            animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) both;
+            overflow: hidden;
         }
 
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(12px); }
-            100% { opacity: 1; transform: translateY(0); }
+        /* top accent line */
+        .complaint-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
         }
 
-        /* header area */
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Header ────────────────────────── */
         .header-flex {
             display: flex;
             align-items: center;
-            gap: 1.2rem;
-            margin-bottom: 2.2rem;
+            gap: 16px;
+            margin-bottom: 32px;
         }
 
         .header-icon {
-            width: 64px;
-            height: 64px;
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(6px);
-            border-radius: 22px;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(79,125,240,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #2563eb;
-            font-size: 2.2rem;
-            border: 1px solid rgba(255,255,255,0.5);
-            box-shadow: 0 10px 18px -12px rgba(0,0,0,0.2);
+            color: var(--accent);
+            font-size: 20px;
+            flex-shrink: 0;
         }
 
-        .header-text h2 {
-            font-weight: 700;
-            font-size: 2rem;
+        .header-eyebrow {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .header-title {
+            font-family: 'Lora', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
             letter-spacing: -0.02em;
-            color: #0f172a;
-            margin-bottom: 0.1rem;
+            line-height: 1.1;
         }
 
-        .header-text .sub {
-            color: #1e293b;
-            font-weight: 500;
-            font-size: 0.9rem;
+        /* ── Notice strip ───────────────────── */
+        .notice-strip {
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255,255,255,0.35);
-            backdrop-filter: blur(4px);
-            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
-            border-radius: 40px;
-            width: fit-content;
-            border: 1px solid rgba(255,255,255,0.4);
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--amber-dim);
+            border: 1px solid rgba(251,191,36,0.15);
+            border-left: 3px solid var(--amber);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 28px;
         }
 
-        /* info box – transparent style */
-        .info-box {
-            background: rgba(254, 243, 199, 0.4);
-            backdrop-filter: blur(6px);
-            border-left: 4px solid #f59e0b;
-            padding: 1rem 1.5rem;
-            border-radius: 30px;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            border: 1px solid rgba(255,255,255,0.4);
+        .notice-strip i {
+            color: var(--amber);
+            font-size: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
         }
 
-        .info-icon {
-            font-size: 1.5rem;
-            color: #f59e0b;
+        .notice-strip p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.6;
         }
 
-        .info-text {
-            color: #1e293b;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        /* form elements */
+        /* ── Form ───────────────────────────── */
         .complaint-form {
             display: flex;
             flex-direction: column;
-            gap: 1.8rem;
+            gap: 20px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 8px;
         }
 
         .form-label {
+            font-size: 11px;
             font-weight: 600;
-            font-size: 0.9rem;
-            color: #0f172a;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(255,255,255,0.3);
-            backdrop-filter: blur(4px);
-            padding: 0.3rem 1.2rem 0.3rem 1rem;
-            border-radius: 40px;
-            width: fit-content;
-            border: 1px solid rgba(255,255,255,0.4);
+            gap: 6px;
         }
 
-        .form-label i {
-            color: #2563eb;
-            font-size: 0.8rem;
-        }
+        .form-label i { color: var(--accent); font-size: 10px; }
 
-        /* input wrapper */
+        /* input */
         .input-wrapper {
             position: relative;
-            width: 100%;
         }
 
         .input-icon {
             position: absolute;
-            left: 1.2rem;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            color: #2563eb;
-            font-size: 1rem;
-            z-index: 2;
+            color: var(--text-muted);
+            font-size: 14px;
+            pointer-events: none;
+            transition: color 0.2s;
         }
 
-        /* complaint input field – transparent */
         .complaint-input {
             width: 100%;
-            padding: 1rem 1.2rem 1rem 3rem;
-            border: 1px solid rgba(255,255,255,0.5);
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(6px);
-            border-radius: 40px;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            color: #0f172a;
-            transition: all 0.2s;
+            padding: 14px 16px 14px 44px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-hover);
+            border-radius: 10px;
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .complaint-input::placeholder {
+            color: var(--text-muted);
+            font-weight: 300;
         }
 
         .complaint-input:focus {
             outline: none;
-            border-color: #2563eb;
-            background: rgba(255, 255, 255, 0.45);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            border-color: var(--accent);
+            background: rgba(79,125,240,0.05);
+            box-shadow: 0 0 0 3px var(--accent-dim);
         }
 
-        .complaint-input::placeholder {
-            color: rgba(30, 41, 59, 0.6);
-            font-weight: 400;
+        .complaint-input:focus + .input-icon,
+        .input-wrapper:focus-within .input-icon {
+            color: var(--accent);
         }
 
-        /* character counter */
+        /* char counter */
         .char-counter {
-            font-size: 0.75rem;
-            color: #334155;
-            margin-top: 0.3rem;
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            gap: 0.3rem;
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(2px);
-            padding: 0.2rem 1rem;
-            border-radius: 40px;
-            width: fit-content;
-            align-self: flex-end;
+            gap: 4px;
+            font-size: 11px;
+            color: var(--text-muted);
         }
 
-        .char-counter i {
-            color: #2563eb;
-            font-size: 0.7rem;
-        }
+        .char-counter i { font-size: 10px; color: var(--accent); }
+        .char-counter span { font-weight: 600; color: var(--accent); }
 
-        .char-counter span {
-            font-weight: 600;
-            color: #2563eb;
-        }
-
-        /* preview box – transparent */
+        /* preview */
         .preview-box {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(4px);
-            border-radius: 30px;
-            padding: 1.2rem 1.5rem;
-            border: 1px solid rgba(255,255,255,0.4);
             display: none;
-            margin-top: 0.5rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
         }
 
-        .preview-box.show {
-            display: block;
-        }
+        .preview-box.show { display: block; }
 
         .preview-title {
-            font-size: 0.8rem;
+            font-size: 10px;
             font-weight: 600;
-            color: #4b5563;
-            margin-bottom: 0.3rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
-        .preview-title i {
-            color: #2563eb;
-        }
+        .preview-title i { color: var(--accent); }
 
         .preview-content {
-            color: #0f172a;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            background: rgba(255,255,255,0.2);
-            padding: 0.8rem 1rem;
-            border-radius: 24px;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
         }
 
-        /* button group */
+        /* ── Buttons ────────────────────────── */
         .button-group {
             display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 1.2rem;
+            gap: 12px;
             flex-wrap: wrap;
+            margin-top: 8px;
         }
 
         .btn-primary {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 1rem 2.2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.7rem;
+            gap: 8px;
+            flex: 1;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 13px 24px;
+            border-radius: var(--pill-r);
+            font-family: 'Sora', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
             cursor: pointer;
-            transition: all 0.25s;
-            box-shadow: 0 12px 22px -10px #2563eb;
-            border: 1px solid rgba(255,255,255,0.3);
-            flex: 0 1 auto;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 2px 12px var(--accent-glow);
         }
 
         .btn-primary:hover {
-            background: #1d4ed8;
-            transform: translateY(-3px);
-            box-shadow: 0 20px 28px -10px #1d4ed8;
+            background: #6b93f5;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px var(--accent-glow);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(6px);
-            color: #0f172a;
-            border: 1px solid rgba(255,255,255,0.5);
-            padding: 1rem 2.2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.7rem;
+            gap: 8px;
+            flex: 1;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-hover);
+            padding: 13px 24px;
+            border-radius: var(--pill-r);
+            font-family: 'Sora', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.25s;
+            transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.15s;
         }
+
+        .btn-secondary i { color: var(--accent); transition: transform 0.2s; }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.6);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px -8px rgba(0,0,0,0.2);
+            color: var(--text-primary);
+            background: var(--surface-hover);
+            border-color: var(--accent);
+            transform: translateX(-2px);
         }
 
-        .btn-secondary i {
-            color: #2563eb;
-        }
+        .btn-secondary:hover i { transform: translateX(-3px); }
 
         /* loading spinner */
         .loading-spinner {
             display: inline-block;
-            width: 1rem;
-            height: 1rem;
-            border: 2px solid rgba(255,255,255,0.3);
+            width: 14px; height: 14px;
+            border: 2px solid rgba(255,255,255,0.25);
             border-radius: 50%;
             border-top-color: white;
             animation: spin 0.8s linear infinite;
-            margin-left: 0.5rem;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* footer */
+        /* ── Footer ─────────────────────────── */
         .footer-note {
-            margin-top: 2rem;
-            text-align: center;
-            color: #334155;
-            font-size: 0.8rem;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--divider);
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
-            border-top: 1px solid rgba(255,255,255,0.3);
-            padding-top: 1.5rem;
+            gap: 24px;
+            flex-wrap: wrap;
         }
 
         .footer-item {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(255,255,255,0.2);
-            padding: 0.2rem 1rem;
-            border-radius: 40px;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
         }
 
-        .footer-item i {
-            color: #2563eb;
-        }
+        .footer-item i { color: var(--accent); font-size: 11px; }
 
-        @media (max-width: 500px) {
-            .complaint-card { padding: 1.8rem; }
-            .header-text h2 { font-size: 1.7rem; }
+        /* ── Responsive ─────────────────────── */
+        @media (max-width: 480px) {
+            .complaint-card { padding: 28px 20px; }
             .button-group { flex-direction: column; }
-            .btn-primary, .btn-secondary { width: 100%; }
         }
     </style>
 </head>
 <body>
+
     <div class="complaint-card">
-        <!-- header with icon -->
+
+        <!-- Header -->
         <div class="header-flex">
             <div class="header-icon">
                 <i class="fa-regular fa-message"></i>
             </div>
-            <div class="header-text">
-                <h2>Send complaint</h2>
-                <div class="sub">
-                    <i class="fa-solid fa-circle"></i>
-                    Share your concern with the admin
-                </div>
+            <div>
+                <p class="header-eyebrow">SeedBridge · Support</p>
+                <h2 class="header-title">Send a Complaint</h2>
             </div>
         </div>
 
-        <!-- info box (transparent style) -->
+        <!-- Notice -->
+        <div class="notice-strip">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Your message is confidential and will be reviewed by the admin team. Expect a response within 48 hours.</p>
+        </div>
 
-        <!-- form -->
+        <!-- Form — action, method, and name attributes preserved exactly -->
         <form action="/myapp/sendcomplaintpost/" method="post" class="complaint-form" id="complaintForm">
+
             <div class="form-group">
-                <label class="form-label">
-                    <i class="fa-regular fa-pen"></i> Your complaint
+                <label class="form-label" for="complaintInput">
+                    <i class="fa-regular fa-pen-to-square"></i> Your complaint
                 </label>
                 <div class="input-wrapper">
                     <i class="fa-regular fa-bullhorn input-icon"></i>
                     <input type="text"
                            name="complaint"
+                           id="complaintInput"
                            class="complaint-input"
-                           placeholder="Describe your issue or feedback..."
+                           placeholder="Describe your issue or feedback…"
                            required
                            maxlength="500"
-                           id="complaintInput">
+                           autocomplete="off">
                 </div>
                 <div class="char-counter">
-                    <i class="fa-regular fa-text"></i>
+                    <i class="fa-regular fa-text-size"></i>
                     <span id="charCount">0</span>/500
                 </div>
             </div>
 
+            <!-- Live preview -->
+            <div class="preview-box" id="previewBox">
+                <div class="preview-title">
+                    <i class="fa-regular fa-eye"></i> Preview
+                </div>
+                <p class="preview-content" id="previewContent"></p>
+            </div>
 
-            <!-- action buttons -->
+            <!-- Buttons -->
             <div class="button-group">
                 <button type="submit" class="btn-primary" id="submitBtn">
-                    <i class="fa-regular fa-paper-plane"></i> Send
+                    <i class="fa-regular fa-paper-plane"></i> Send complaint
                 </button>
                 <a href="javascript:history.back()" class="btn-secondary">
                     <i class="fa-regular fa-arrow-left"></i> Cancel
                 </a>
             </div>
+
         </form>
 
-        <!-- footer -->
+        <!-- Footer -->
         <div class="footer-note">
-            <span class="footer-item"><i class="fa-regular fa-lock"></i> confidential</span>
-            <span class="footer-item"><i class="fa-regular fa-clock"></i> response within 48h</span>
+            <span class="footer-item"><i class="fa-regular fa-lock"></i> Confidential</span>
+            <span class="footer-item"><i class="fa-regular fa-clock"></i> Response within 48h</span>
         </div>
+
     </div>
 
     <script>
         (function() {
-            const input = document.getElementById('complaintInput');
-            const charSpan = document.getElementById('charCount');
+            const input      = document.getElementById('complaintInput');
+            const charSpan   = document.getElementById('charCount');
             const previewBox = document.getElementById('previewBox');
             const previewContent = document.getElementById('previewContent');
-            const form = document.getElementById('complaintForm');
-            const submitBtn = document.getElementById('submitBtn');
+            const form       = document.getElementById('complaintForm');
+            const submitBtn  = document.getElementById('submitBtn');
 
-            // live counter and preview
             input.addEventListener('input', function() {
                 const len = this.value.length;
                 charSpan.textContent = len;
 
-                // color hint
-                if (len > 450) {
-                    charSpan.style.color = '#dc2626';
-                } else if (len > 400) {
-                    charSpan.style.color = '#f59e0b';
-                } else {
-                    charSpan.style.color = '#2563eb';
-                }
+                if (len > 450)      charSpan.style.color = '#f87171';
+                else if (len > 400) charSpan.style.color = '#fbbf24';
+                else                charSpan.style.color = '#4f7df0';
 
-                // preview
-                if (this.value.trim() !== '') {
+                if (this.value.trim()) {
                     previewBox.classList.add('show');
                     previewContent.textContent = this.value;
                 } else {
@@ -469,24 +493,18 @@
                 }
             });
 
-            // submit with loading state
             form.addEventListener('submit', function(e) {
-                // basic validation
                 if (!input.value.trim()) {
                     e.preventDefault();
-                    alert('Please enter your complaint.');
+                    input.focus();
+                    input.style.borderColor = '#f87171';
+                    setTimeout(() => input.style.borderColor = '', 1200);
                     return;
                 }
-
-                // change button to loading state
                 submitBtn.innerHTML = 'Sending <span class="loading-spinner"></span>';
                 submitBtn.disabled = true;
-
-                // (form will submit normally; if you want to simulate, remove this comment)
-                // the disabled will last until page reloads
             });
 
-            // trigger initial preview if pre-filled (from failed submission)
             if (input.value.trim()) {
                 previewBox.classList.add('show');
                 previewContent.textContent = input.value;
@@ -494,6 +512,6 @@
             }
         })();
     </script>
+
 </body>
 </html>
-```

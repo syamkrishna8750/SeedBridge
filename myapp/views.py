@@ -361,7 +361,8 @@ def sendofferpost(request):
     proposal=request.FILES['proposal']
     date=request.POST['date']
 
-    a = investorsoffer_table.objects.get(id=request.session['uid'])
+    a = investorsoffer_table()
+
     a.title=title
     a.details=details
     a.proposal=proposal
@@ -901,7 +902,7 @@ time.sleep(6)
 
 # Configure Gemini API once
 GOOGLE_API_KEY = 'YOUR_API_KEY_HERE'
-genai.configure(api_key='AIzaSyCRA12uhEMg91CQJH3EuvqW27699be71Q8')
+genai.configure(api_key='AIzaSyB0b45cC8Ij4xw51AzVlTlE6HXlpMPRFaQ')
 model = genai.GenerativeModel("gemini-2.5"
                               "-flash")
 

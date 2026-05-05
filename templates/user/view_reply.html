@@ -2,443 +2,560 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>View Accounts & Complaints</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --bg: #f4f2ee;
+            --surface: #ffffff;
+            --surface-secondary: #f9f8f5;
+            --border: rgba(0,0,0,0.08);
+            --border-strong: rgba(0,0,0,0.14);
+            --text-primary: #1a1916;
+            --text-secondary: #6b6860;
+            --text-muted: #9e9b94;
+            --accent: #2d4a3e;
+            --accent-light: #e8f0ec;
+            --accent-mid: #4a7c65;
+            --amber: #b8600f;
+            --amber-bg: #fdf1e3;
+            --green: #2a6040;
+            --green-bg: #e6f3ec;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.09), 0 4px 12px rgba(0,0,0,0.05);
+            --radius: 12px;
+            --radius-sm: 6px;
+            --radius-pill: 999px;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
             min-height: 100vh;
-            padding: 20px;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1200px;
+        /* ── Page shell ─────────────────────────────── */
+        .page-wrapper {
+            max-width: 980px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            padding: 30px;
-            animation: fadeIn 0.6s ease-out;
+            animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 30px;
-            font-size: 2.5em;
-            text-align: center;
-            position: relative;
+        /* ── Top nav bar ─────────────────────────────── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.15s;
+            letter-spacing: 0.01em;
+        }
+
+        .back-button svg {
+            width: 15px;
+            height: 15px;
+            transition: transform 0.2s;
+        }
+
+        .back-button:hover {
+            color: var(--accent);
+            background: var(--accent-light);
+            border-color: var(--accent-mid);
+            transform: translateX(-2px);
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-2px);
+        }
+
+        /* ── Header ─────────────────────────────── */
+        .header {
+            margin-bottom: 28px;
+        }
+
+        .header-eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-mid);
+            margin-bottom: 6px;
+        }
+
+        .header-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        /* ── Stats row ─────────────────────────────── */
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 18px;
+            box-shadow: var(--shadow-sm);
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon--total {
+            background: var(--accent-light);
+        }
+
+        .stat-icon--pending {
+            background: var(--amber-bg);
+        }
+
+        .stat-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 3px;
+        }
+
+        .stat-value {
+            font-size: 22px;
             font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1;
         }
 
-        h1:after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
-            margin: 15px auto;
-            border-radius: 4px;
+        /* ── Card container ─────────────────────────── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 24px;
         }
 
-        .table-wrapper {
+        /* ── Table ─────────────────────────────────── */
+        .table-scroll {
             overflow-x: auto;
-            margin-bottom: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            background: white;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background: white;
-            border: none !important;
+        }
+
+        thead tr {
+            background: var(--surface-secondary);
+            border-bottom: 1px solid var(--border);
         }
 
         th {
-            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
-            color: white;
+            font-size: 11px;
             font-weight: 600;
-            padding: 18px 15px;
-            text-align: left;
-            font-size: 1.1em;
-            letter-spacing: 0.5px;
-            border: none !important;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            font-size: 0.9em;
+            color: var(--text-muted);
+            padding: 14px 20px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th:first-child { padding-left: 24px; }
+        th:last-child  { padding-right: 24px; }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--surface-secondary);
         }
 
         td {
-            padding: 15px;
-            border-bottom: 1px solid #ecf0f1;
-            color: #34495e;
-            border: none !important;
-            transition: all 0.3s ease;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: var(--text-primary);
+            vertical-align: middle;
         }
 
-        tr {
-            transition: all 0.3s ease;
-        }
+        td:first-child { padding-left: 24px; }
+        td:last-child  { padding-right: 24px; }
 
-        tr:hover {
-            background-color: #f8faff;
-            transform: scale(1.01);
-            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
-        }
-
-        tr:hover td {
-            background-color: #f8faff;
-        }
-
-        td:first-child, th:first-child {
-            padding-left: 25px;
-        }
-
-        td:last-child, th:last-child {
-            padding-right: 25px;
-        }
-
-        .slno-cell {
+        /* Sl No */
+        .td-slno {
+            font-size: 12px;
             font-weight: 600;
-            color: #2c3e50;
-            background-color: #f8faff;
-            border-radius: 8px 0 0 8px;
+            color: var(--text-muted);
+            width: 52px;
         }
 
-        .date-cell {
-            color: #3498db;
-            font-weight: 500;
-        }
-
-        .complaint-cell {
-            max-width: 250px;
+        /* Date */
+        .td-date {
+            font-size: 13px;
+            color: var(--text-secondary);
             white-space: nowrap;
+            width: 120px;
+        }
+
+        /* Complaint text */
+        .td-complaint {
+            max-width: 280px;
+        }
+
+        .text-clamp {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        /* Reply */
+        .td-reply {
+            min-width: 180px;
+        }
+
+        /* Status badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            line-height: 1;
+            max-width: 260px;
             overflow: hidden;
             text-overflow: ellipsis;
-            color: #2c3e50;
-        }
-
-        .reply-cell {
-            max-width: 250px;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-style: italic;
         }
 
-        .investor-cell {
-            font-weight: 600;
-            color: #2c3e50;
-            background-color: #f0f7ff;
-            border-radius: 0 8px 8px 0;
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
 
-        .status-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 500;
+        .badge--resolved {
+            background: var(--green-bg);
+            color: var(--green);
         }
 
-        .status-pending {
-            background-color: #fff3e0;
-            color: #e67e22;
+        .badge--resolved .badge-dot {
+            background: var(--green);
         }
 
-        .status-resolved {
-            background-color: #e8f5e8;
-            color: #27ae60;
+        .badge--pending {
+            background: var(--amber-bg);
+            color: var(--amber);
         }
 
-        .action-row {
-            background-color: #f8faff;
-            border-top: 2px solid #ecf0f1;
+        .badge--pending .badge-dot {
+            background: var(--amber);
         }
 
-        .btn-send {
-            display: inline-block;
-            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
-            color: white;
-            text-decoration: none;
-            padding: 15px 40px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1.1em;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
-            border: none;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        /* ── Send complaint row ─────────────────────── */
+        .action-row td {
+            padding: 20px 24px;
+            background: var(--surface-secondary);
+            border-top: 1px solid var(--border);
         }
 
-        .btn-send:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.6);
-            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
-        }
-
-        .btn-send:active {
-            transform: translateY(0);
-        }
-
-        .btn-send i {
-            margin-right: 8px;
-            font-style: normal;
-            font-size: 1.2em;
-        }
-
-        /* new back button style */
-        .back-button {
+        .btn-primary {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(44, 62, 80, 0.1);
-            color: #2c3e50;
+            background: var(--accent);
+            color: #ffffff;
             text-decoration: none;
-            padding: 10px 25px;
-            border-radius: 30px;
+            padding: 11px 22px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
             font-weight: 600;
-            font-size: 1em;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(44, 62, 80, 0.2);
-            margin-right: 15px;
+            letter-spacing: 0.02em;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(45,74,62,0.3);
+            border: none;
+            cursor: pointer;
         }
 
-        .back-button:hover {
-            background: rgba(44, 62, 80, 0.2);
-            transform: translateX(-3px);
+        .btn-primary svg {
+            width: 15px;
+            height: 15px;
         }
 
-        .back-button i {
-            font-style: normal;
-            font-size: 1.2em;
+        .btn-primary:hover {
+            background: var(--accent-mid);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(45,74,62,0.35);
         }
 
-        .header-stats {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-            gap: 15px;
+        .btn-primary:active {
+            transform: translateY(0);
         }
 
-        .stats-card {
-            background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
-            padding: 12px 25px;
-            border-radius: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border: 1px solid #ecf0f1;
-        }
-
-        .stats-card span {
-            color: #2c3e50;
-            font-weight: 600;
-        }
-
-        .stats-card .count {
-            color: #3498db;
-            font-size: 1.2em;
-            margin-left: 8px;
-            background: white;
-            padding: 2px 12px;
-            border-radius: 20px;
-        }
-
-        .empty-message {
+        /* ── Empty state ───────────────────────────── */
+        .empty-state {
             text-align: center;
-            padding: 60px;
-            color: #95a5a6;
-            font-size: 1.2em;
-            background: #f8faff;
-            border-radius: 10px;
+            padding: 64px 24px;
         }
 
-        .empty-message i {
-            display: block;
-            font-size: 3em;
-            margin-bottom: 15px;
-            color: #bdc3c7;
+        .empty-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px;
+            background: var(--surface-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .complaint-preview {
-            max-width: 250px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .empty-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-muted);
         }
 
-        /* button group for back and send */
+        .empty-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .empty-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ── Bottom action group ─────────────────────── */
         .action-group {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
+            gap: 12px;
         }
 
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
+        .hint-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
 
-            h1 {
-                font-size: 2em;
-            }
+        /* ── Responsive ─────────────────────────────── */
+        @media (max-width: 640px) {
+            body { padding: 20px 12px; }
 
-            th, td {
-                padding: 12px 10px;
-                font-size: 0.9em;
-            }
+            .td-complaint { max-width: 160px; }
+            .td-date { display: none; }
 
-            td:first-child, th:first-child {
-                padding-left: 15px;
-            }
-
-            td:last-child, th:last-child {
-                padding-right: 15px;
-            }
-
-            .btn-send {
-                padding: 12px 30px;
-                font-size: 1em;
-            }
-
-            .complaint-cell, .reply-cell {
-                max-width: 150px;
-            }
-
-            .stats-card {
-                width: 100%;
-                text-align: center;
-            }
+            th.col-date { display: none; }
 
             .action-group {
                 flex-direction: column;
-                align-items: stretch;
-            }
-
-            .back-button {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .complaint-cell, .reply-cell {
-                max-width: 100px;
-            }
-
-            th {
-                font-size: 0.8em;
-                padding: 12px 5px;
-            }
-
-            td {
-                padding: 10px 5px;
-                font-size: 0.85em;
+                align-items: flex-start;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Complaints & Reply</h1>
+    <div class="page-wrapper">
 
-        <div class="header-stats">
-            <div class="stats-card">
-                <span>Total Complaints</span>
-                <span class="count">{{ data|length }}</span>
+
+        <!-- Header -->
+        <header class="header">
+            <p class="header-eyebrow">Support Centre</p>
+            <h1 class="header-title">Complaints &amp; Replies</h1>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-chip">
+                <div class="stat-icon stat-icon--total">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 4h16v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4z"/>
+                        <path d="M6 8h8M6 11h5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="stat-label">Total</div>
+                    <div class="stat-value">{{ data|length }}</div>
+                </div>
             </div>
-            <div class="stats-card">
-                <span>Pending Replies</span>
-                <span class="count">
-                    {% with pending=0 %}
+
+            <div class="stat-chip">
+                <div class="stat-icon stat-icon--pending">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="10" cy="10" r="8"/>
+                        <path d="M10 6v4l2.5 2.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value">
+                        {% with pending=0 %}
+                            {% for i in data %}
+                                {% if not i.reply %}
+                                    {% with pending=pending|add:1 %}{% endwith %}
+                                {% endif %}
+                            {% endfor %}
+                            {{ pending }}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table card -->
+        <div class="card">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th class="col-date">Date</th>
+                            <th>Complaint</th>
+                            <th>Reply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
                         {% for i in data %}
-                            {% if not i.reply %}
-                                {% with pending=pending|add:1 %}{% endwith %}
-                            {% endif %}
+                        <tr>
+                            <td class="td-slno">{{ forloop.counter }}</td>
+                            <td class="td-date">{{ i.date }}</td>
+                            <td class="td-complaint">
+                                <span class="text-clamp" title="{{ i.complaint }}">{{ i.complaint }}</span>
+                            </td>
+                            <td class="td-reply">
+                                {% if i.reply %}
+                                    <span class="badge badge--resolved" title="{{ i.reply }}">
+                                        <span class="badge-dot"></span>
+                                        {{ i.reply }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge badge--pending">
+                                        <span class="badge-dot"></span>
+                                        Awaiting reply
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                                        </svg>
+                                    </div>
+                                    <p class="empty-title">No complaints yet</p>
+                                    <p class="empty-sub">Be the first to send a complaint below.</p>
+                                </div>
+                            </td>
+                        </tr>
                         {% endfor %}
-                        {{ pending }}
-                    {% endwith %}
-                </span>
+
+                        <tr class="action-row">
+                            <td colspan="4" style="text-align:center;">
+                                <a href="/myapp/sendcomplaint/" class="btn-primary">
+                                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2L8 8M14 2H9M14 2v5"/>
+                                        <path d="M7 3H3a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1V9"/>
+                                    </svg>
+                                    Send New Complaint
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Sl No</th>
-                        <th>Date</th>
-                        <th>Complaint</th>
-                        <th>Reply</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for i in data %}
-                    <tr>
-                        <td class="slno-cell">{{ forloop.counter }}</td>
-                        <td class="date-cell">{{ i.date }}</td>
-                        <td class="complaint-cell" title="{{ i.complaint }}">
-                            <span class="complaint-preview">{{ i.complaint }}</span>
-                        </td>
-                        <td class="reply-cell" title="{% if i.reply %}{{ i.reply }}{% else %}No reply yet{% endif %}">
-                            {% if i.reply %}
-                                <span class="status-badge status-resolved">✓ {{ i.reply }}</span>
-                            {% else %}
-                                <span class="status-badge status-pending">⏳ Awaiting reply</span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="5" class="empty-message">
-                            <i>📝</i>
-                            No complaints found. Be the first to send a complaint!
-                        </td>
-                    </tr>
-                    {% endfor %}
-
-                    <tr class="action-row">
-                        <td colspan="5" style="text-align: center; padding: 25px;">
-                            <a href="/myapp/sendcomplaint/" class="btn-send">
-                                <i>✉️</i> Send New Complaint
-                            </a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Back to Dashboard button added below table -->
+        <!-- Bottom -->
         <div class="action-group">
             <a href="/myapp/userdashboard/" class="back-button">
-                <i>←</i> Back to Dashboard
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 12L6 8l4-4"/>
+                </svg>
+                Back to Dashboard
             </a>
-            <div style="color: #7f8c8d; font-size: 0.9rem;">
-                <small>Click on complaint or reply to see full text</small>
-            </div>
+            <span class="hint-text">Hover a row to read full complaint or reply text</span>
         </div>
+
     </div>
 </body>
 </html>

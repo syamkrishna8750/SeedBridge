@@ -168,7 +168,7 @@
                         <span>
                             <i class="far fa-calendar-alt"></i> {{ i.date|date:"M d, Y" }}
                             <span style="margin: 0 8px; opacity: 0.3;">|</span>
-                            <span class="badge">#{{ forloop.counter }}</span>
+                            <span class="badge">{{ forloop.counter }}</span>
                         </span>
 
                         <a href="/myapp/delete_notification/{{ i.id }}/"

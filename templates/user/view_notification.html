@@ -4,530 +4,549 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notifications · Seedbridge</title>
-    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font: Inter (professional) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #0d1117;
+            --ink-soft: #3d4451;
+            --ink-muted: #6b7280;
+            --surface: #ffffff;
+            --surface-2: #f6f7f9;
+            --surface-3: #eef0f4;
+            --border: #e2e5ea;
+            --accent: #2f54eb;
+            --accent-soft: #e8edff;
+            --accent-mid: #aab8f5;
+            --success: #0f9d58;
+            --success-soft: #e6f4ea;
+            --amber: #d97706;
+            --amber-soft: #fef3c7;
+            --radius-card: 20px;
+            --radius-pill: 100px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(145deg, #d9e0ed 0%, #c2cde5 100%);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: #eef1f7;
             min-height: 100vh;
-            padding: 2rem 1.5rem;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            color: #1e293b;
-            position: relative;
+            padding: 2.5rem 1.5rem;
+            color: var(--ink);
         }
 
-        /* soft overlay for depth */
         body::before {
             content: '';
-            position: absolute;
+            position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25) 0%, transparent 50%);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
             pointer-events: none;
+            z-index: 0;
         }
 
-        .container {
-            max-width: 1000px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-radius: 32px;
-            box-shadow: 0 30px 60px -15px rgba(0, 20, 40, 0.3);
-            padding: 2.5rem 2rem;
-            animation: fadeScale 0.45s ease-out;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+        .page-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
             position: relative;
-            z-index: 10;
+            z-index: 1;
         }
 
-        @keyframes fadeScale {
-            0% { opacity: 0; transform: scale(0.98); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        /* header */
-        .header-flex {
+        /* ── TOP BAR ── */
+        .top-bar {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2.2rem;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .header-info {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .header-info .icon {
-            width: 56px;
-            height: 56px;
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(6px);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #4f46e5;
-            font-size: 1.8rem;
-            border: 1px solid rgba(255,255,255,0.5);
-        }
-
-        .header-info h2 {
-            font-weight: 700;
-            font-size: 2rem;
-            letter-spacing: -0.02em;
-            color: #0f172a;
-            margin-bottom: 0.2rem;
-            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
-        }
-
-        .header-info .sub {
-            color: #1e293b;
-            font-weight: 500;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255,255,255,0.3);
-            backdrop-filter: blur(4px);
-            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
-            border-radius: 40px;
-            width: fit-content;
-            border: 1px solid rgba(255,255,255,0.4);
-        }
-
-        .btn-back {
-            background: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255,255,255,0.5);
-            padding: 0.8rem 1.8rem;
-            border-radius: 40px;
-            color: #0f172a;
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            text-decoration: none;
-            transition: all 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            cursor: pointer;
-        }
-
-        .btn-back i {
-            color: #4f46e5;
-        }
-
-        .btn-back:hover {
-            background: rgba(255, 255, 255, 0.6);
-            transform: translateX(-3px);
-        }
-
-        /* filter tabs */
-        .filter-tabs {
-            display: flex;
-            gap: 0.8rem;
             margin-bottom: 2rem;
             flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,255,255,0.4);
-            padding: 0.6rem 1.5rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: #1e293b;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .tab-btn i {
-            color: #4f46e5;
-            font-size: 0.9rem;
-        }
-
-        .tab-btn:hover {
-            background: rgba(255, 255, 255, 0.5);
-            border-color: rgba(255,255,255,0.7);
-        }
-
-        .tab-btn.active {
-            background: #4f46e5;
-            color: white;
-            border-color: #4f46e5;
-        }
-
-        .tab-btn.active i {
-            color: white;
-        }
-
-        /* notifications list */
-        .notifications-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .notification-card {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(6px);
-            border-radius: 20px;
-            padding: 1.5rem;
-            border: 1px solid rgba(255,255,255,0.5);
-            transition: all 0.2s;
-            box-shadow: 0 8px 20px -10px rgba(0,0,0,0.1);
-        }
-
-        .notification-card:hover {
-            background: rgba(255, 255, 255, 0.55);
-            transform: translateY(-2px);
-            box-shadow: 0 16px 28px -12px rgba(0,0,0,0.2);
-        }
-
-        .notification-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
             gap: 1rem;
         }
 
-        .title-area {
+        .brand {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
-        .title-icon {
-            width: 44px;
-            height: 44px;
-            background: rgba(79, 70, 229, 0.15);
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #4f46e5;
-            font-size: 1.3rem;
-            border: 1px solid rgba(255,255,255,0.5);
-        }
-
-        .title-area h3 {
-            font-weight: 700;
+            color: #fff;
             font-size: 1.2rem;
-            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(47,84,235,0.35);
+            flex-shrink: 0;
         }
 
-        .badge {
-            padding: 0.3rem 1rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 600;
+        .brand-text h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.85rem;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .brand-text .tagline {
+            margin-top: 0.3rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+        }
+
+        .btn-back {
             display: inline-flex;
             align-items: center;
-            gap: 0.3rem;
-            background: rgba(255, 255, 255, 0.3);
-            border: 1px solid rgba(255,255,255,0.5);
-            color: #1e293b;
+            gap: 0.5rem;
+            padding: 0.65rem 1.4rem;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-pill);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.87rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
         }
 
-        .badge i {
-            color: #4f46e5;
+        .btn-back i { color: var(--accent); font-size: 0.8rem; }
+
+        .btn-back:hover {
+            border-color: var(--accent-mid);
+            color: var(--accent);
+            transform: translateX(-2px);
+            box-shadow: var(--shadow-md);
         }
 
-        .notification-meta {
+        /* ── TOOLBAR ── */
+        .toolbar {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-            font-size: 0.85rem;
-            color: #334155;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
             flex-wrap: wrap;
         }
 
-        .meta-item {
-            display: flex;
+        .tab-btn {
+            display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            background: rgba(255,255,255,0.2);
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
-            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.5rem 1.1rem;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-pill);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        .meta-item i {
-            color: #4f46e5;
-            font-size: 0.8rem;
+        .tab-btn i { color: var(--accent-mid); font-size: 0.78rem; }
+
+        .tab-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
         }
 
-        .notification-content {
-            background: rgba(255, 255, 255, 0.25);
-            border-radius: 16px;
-            padding: 1rem 1.2rem;
-            margin: 1rem 0;
-            font-size: 0.95rem;
-            color: #0f172a;
-            border-left: 3px solid #4f46e5;
-            border: 1px solid rgba(255,255,255,0.3);
-            line-height: 1.5;
+        .tab-btn.active i { color: rgba(255,255,255,0.8); }
+
+        .tab-btn:not(.active):hover {
+            border-color: var(--accent-mid);
+            color: var(--accent);
         }
 
-        .notification-footer {
-            display: flex;
-            justify-content: space-between;
+        .live-pill {
+            display: inline-flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 0.8rem;
-            border-top: 1px solid rgba(255,255,255,0.3);
-            padding-top: 1rem;
+            gap: 0.4rem;
+            padding: 0.4rem 0.9rem;
+            background: var(--success-soft);
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--success);
         }
 
-        .expert-info {
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.5; transform: scale(0.7); }
+        }
+
+        /* ── NOTIFICATION CARDS ── */
+        .notifications-list {
             display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .notification-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s;
+            animation: cardIn 0.4s ease both;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-mid);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .notification-card:nth-child(1) { animation-delay: 0.05s; }
+        .notification-card:nth-child(2) { animation-delay: 0.12s; }
+        .notification-card:nth-child(3) { animation-delay: 0.19s; }
+        .notification-card:nth-child(4) { animation-delay: 0.26s; }
+
+        /* coloured left accent bar */
+        .card-inner {
+            display: flex;
+        }
+
+        .accent-bar {
+            width: 4px;
+            min-width: 4px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-mid) 100%);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .card-body {
+            flex: 1;
+            padding: 1.4rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        /* card header row */
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .notif-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background: var(--accent-soft);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1rem;
+            border: 1.5px solid rgba(47,84,235,0.12);
+        }
+
+        .card-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.05rem;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--amber);
+            background: var(--amber-soft);
+            padding: 0.28rem 0.75rem;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .date-pill i { font-size: 0.66rem; }
+
+        /* notification message — fully shown */
+        .notif-message {
+            font-size: 0.93rem;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            background: var(--surface-2);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* details row — fully shown */
+        .notif-details {
+            font-size: 0.87rem;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            padding: 0.75rem 1rem;
+            background: var(--surface-3);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .details-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        /* card footer */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .expert-chip {
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.9rem;
-            color: #1e293b;
-            background: rgba(255,255,255,0.2);
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
-        }
-
-        .expert-info i {
-            color: #4f46e5;
-        }
-
-        .read-status {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .status-badge {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+            background: var(--surface-3);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.8rem 0.3rem 0.4rem;
+            border-radius: var(--radius-pill);
             font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .expert-avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+        }
+
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.76rem;
             font-weight: 500;
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
-            background: rgba(255,255,255,0.3);
+            color: var(--ink-muted);
         }
 
-        .status-badge i {
-            font-size: 0.75rem;
-        }
+        .status-tag i { font-size: 0.7rem; color: var(--success); }
 
-
-
-        /* empty state */
+        /* ── EMPTY STATE ── */
         .empty-state {
             text-align: center;
-            padding: 4rem 2rem;
-            background: rgba(255,255,255,0.2);
-            border-radius: 24px;
-            border: 2px dashed rgba(255,255,255,0.4);
-            color: #1e293b;
+            padding: 5rem 2rem;
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-card);
+            color: var(--ink-muted);
         }
 
         .empty-state i {
-            font-size: 4rem;
-            color: #4f46e5;
+            font-size: 3rem;
+            color: var(--accent-mid);
+            display: block;
             margin-bottom: 1rem;
-            opacity: 0.7;
         }
 
-        /* load more button */
-        .load-more {
+        .empty-state p { font-size: 0.95rem; font-weight: 500; }
+
+        /* ── FOOTER ── */
+        .page-footer {
             display: flex;
-            justify-content: center;
-            margin-top: 1.5rem;
-        }
-
-        .btn-load {
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255,255,255,0.5);
-            padding: 0.8rem 2.5rem;
-            border-radius: 40px;
-            font-weight: 600;
-            color: #0f172a;
-            display: inline-flex;
             align-items: center;
-            gap: 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.9rem;
-        }
-
-        .btn-load i {
-            color: #4f46e5;
-        }
-
-        .btn-load:hover {
-            background: rgba(255, 255, 255, 0.55);
-            transform: translateY(-2px);
-        }
-
-        /* footer */
-        .footer-note {
-            display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-top: 2.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255,255,255,0.3);
-            color: #1e293b;
-            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1.5px solid var(--border);
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.75rem;
         }
 
-        .footer-item {
+        .footer-meta {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(255,255,255,0.2);
-            padding: 0.2rem 1rem;
-            border-radius: 30px;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
         }
 
-        .footer-item i {
-            color: #4f46e5;
-        }
+        .footer-meta i { color: var(--accent); font-size: 0.72rem; }
 
-        @media (max-width: 700px) {
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
             body { padding: 1rem; }
-            .container { padding: 1.5rem; }
-            .header-flex { flex-direction: column; align-items: flex-start; }
-            .footer-note { flex-direction: column; align-items: flex-start; }
+            .brand-text h1 { font-size: 1.5rem; }
+            .top-bar { flex-direction: column; align-items: flex-start; }
+            .page-footer { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- header with back button (no dummy stats) -->
-        <div class="header-flex">
-            <div class="header-info">
-                <div class="icon">
-                    <i class="fa-regular fa-bell"></i>
-                </div>
-                <div>
-                    <h2>Notifications</h2>
-                    <div class="sub">
-                        <i class="fa-solid fa-circle"></i>
-                        Stay updated with expert activity
-                    </div>
-                </div>
-            </div>
-            <button onclick="history.back()" class="btn-back">
-                <i class="fa-regular fa-arrow-left"></i> Dashboard
-            </button>
-        </div>
+<div class="page-wrapper">
 
-        <!-- filter tabs (cleaned) -->
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Notifications</h1>
+                <span class="tagline">Stay updated with expert activity</span>
+            </div>
+        </div>
+        <button onclick="history.back()" class="btn-back">
+            <i class="fa-solid fa-arrow-left"></i> Dashboard
+        </button>
+    </div>
+
+    <!-- Toolbar: filter + live indicator -->
+    <div class="toolbar">
         <div class="filter-tabs">
             <button class="tab-btn active"><i class="fa-regular fa-list"></i> All</button>
         </div>
-
-        <!-- notifications list (dynamic, only actual data) -->
-        <div class="notifications-list">
-            {% for i in data %}
-            <div class="notification-card">
-                <div class="notification-header">
-                    <div class="title-area">
-                        <div class="title-icon">
-                            <i class="fa-regular fa-message"></i>
-                        </div>
-                        <h3>Notification</h3>
-                    </div>
-                    <!-- optional type badge (if you want to derive from data, else generic) -->
-                    <span class="badge"><i class="fa-regular fa-clock"></i> </span>
-                </div>
-
-                <div class="notification-meta">
-                    <span class="meta-item"><i class="fa-regular fa-user-tie"></i> {{ i.EXPERT.name }}</span>
-                    <span class="meta-item"><i class="fa-regular fa-calendar"></i> {{ i.date }}</span>
-                </div>
-
-                <div class="notification-content">
-                    {{ i.notification }}
-                </div>
-
-                <div class="notification-footer">
-                    <div class="expert-info">
-                        <i class="fa-regular fa-building"></i> {{ i.details }}
-                    </div>
-
-                </div>
-            </div>
-            {% empty %}
-            <div class="empty-state">
-                <i class="fa-regular fa-bell-slash"></i>
-                <h3>No notifications</h3>
-                <p>You're all caught up. New notifications will appear here.</p>
-            </div>
-            {% endfor %}
-        </div>
-
-        <!-- load more (only if needed, but kept minimal) -->
-        {% if data|length > 0 %}
-
-        {% endif %}
-
-        <!-- footer with real-time status (clean) -->
-        <div class="footer-note">
-            <span class="footer-item"><i class="fa-regular fa-bell"></i> Real-time updates</span>
-            <span class="footer-item"><i class="fa-regular fa-clock"></i> <span id="live-time">Just now</span></span>
-            <span class="footer-item"><i class="fa-regular fa-rotate"></i> Auto‑refresh</span>
+        <div class="live-pill">
+            <span class="live-dot"></span>
+            Live · <span id="live-time">--:--</span>
         </div>
     </div>
 
-    <script>
-        (function() {
-            // filter tabs simulation (UI only)
-            const tabs = document.querySelectorAll('.tab-btn');
-            tabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    // In a real app you'd trigger filtering here
-                });
+    <!-- Notification Cards -->
+    <div class="notifications-list">
+        {% for i in data %}
+        <div class="notification-card">
+            <div class="card-inner">
+                <div class="accent-bar"></div>
+                <div class="card-body">
+
+                    <!-- header -->
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <div class="notif-icon">
+                                <i class="fa-regular fa-message"></i>
+                            </div>
+                            <span class="card-title">Notification</span>
+                        </div>
+                        <span class="date-pill">
+                            <i class="fa-regular fa-calendar-alt"></i>
+                            {{ i.date }}
+                        </span>
+                    </div>
+
+                    <!-- full notification message — no truncation -->
+                    <div class="notif-message">
+                        {{ i.notification }}
+                    </div>
+
+                    <!-- full details — no truncation -->
+                    <div class="notif-details">
+                        <div class="details-label">Details</div>
+                        {{ i.details }}
+                    </div>
+
+                    <!-- footer -->
+                    <div class="card-footer">
+                        <span class="expert-chip">
+                            <span class="expert-avatar">{{ i.EXPERT.name|slice:":1" }}</span>
+                            {{ i.EXPERT.name }}
+                        </span>
+                        <span class="status-tag">
+                            <i class="fa-solid fa-circle-check"></i> Verified
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fa-regular fa-bell-slash"></i>
+            <p>No notifications yet. You're all caught up!</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Page Footer -->
+    <div class="page-footer">
+        <span class="footer-meta"><i class="fa-regular fa-bell"></i> Real-time updates enabled</span>
+        <span class="footer-meta"><i class="fa-regular fa-rotate"></i> Auto-refresh active</span>
+        <span class="footer-meta"><i class="fa-regular fa-lock"></i> Verified by experts</span>
+    </div>
+
+</div>
+
+<script>
+    (function () {
+        // filter tabs
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
             });
+        });
 
-            // update live time in footer
-            function updateTime() {
-                const now = new Date();
-                const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-                document.getElementById('live-time').textContent = timeStr;
-            }
-            updateTime();
-            setInterval(updateTime, 1000);
-
-            // optional: mark as read could be added but not dummy
-        })();
-    </script>
+        // live clock
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('live-time').textContent =
+                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    })();
+</script>
 </body>
 </html>

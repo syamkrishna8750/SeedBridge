@@ -4,109 +4,551 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expert Dashboard | SeedBridge</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --sidebar-w:     240px;
+            --topbar-h:      60px;
+
+            --brand-xdark:   #0C2558;
+            --brand-dark:    #113680;
+            --brand:         #1A4FAD;
+            --brand-light:   #E8EFFC;
+
+            --bg:            #EEF2F8;
+            --surface:       #FFFFFF;
+            --border:        rgba(0,0,0,0.08);
+            --border-strong: rgba(0,0,0,0.14);
+
+            --text-primary:   #0E1B35;
+            --text-secondary: #4A5778;
+            --text-muted:     #8895B3;
+
+            --green:   #1E7A4A; --green-bg:  #E4F5EC;
+            --blue:    #1654BE; --blue-bg:   #E6EEFB;
+            --amber:   #8B5700; --amber-bg:  #FEF3DC;
+
+            --radius:    14px;
+            --radius-sm: 9px;
+            --shadow:       0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.05);
+            --shadow-hover: 0 6px 24px rgba(0,0,0,0.11), 0 2px 6px rgba(0,0,0,0.06);
+
+            --font-display: 'Syne', sans-serif;
+            --font-body:    'DM Sans', sans-serif;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.9)),
-                        url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1950&q=80");
+            font-family: var(--font-body);
+            background:
+                linear-gradient(135deg, rgba(0,0,0,0.90), rgba(4,8,18,0.87)),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80');
             background-size: cover;
-            background-attachment: fixed; /* Keep background static */
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
         }
 
-        .glass {
-            background: rgba(255, 255, 255, 0.08);
+        /* ══ TOP BAR ══ */
+        .topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--topbar-h);
+            z-index: 200;
+            background: rgba(6,14,38,0.85);
             backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            transition: 0.3s;
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-right: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.40);
         }
 
-        .glass:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        .topbar-brand {
+            width: var(--sidebar-w);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 1.375rem;
+            background: rgba(4,10,28,0.60);
+            border-right: 1px solid rgba(255,255,255,0.07);
+            text-decoration: none;
+            flex-shrink: 0;
         }
 
-        /* Prevent content from hiding behind fixed header */
-        .content-wrapper {
-            padding-top: 100px;
+        .brand-icon {
+            width: 30px; height: 30px;
+            background: var(--brand-light);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 14px; font-weight: 800;
+            color: var(--brand);
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-user {
+            font-size: 0.8125rem;
+            color: rgba(255,255,255,0.55);
+        }
+
+        .topbar-user strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .topbar-sep {
+            width: 1px; height: 20px;
+            background: rgba(255,255,255,0.14);
+        }
+
+        .topbar-btn {
+            display: flex; align-items: center; gap: 6px;
+            font-family: var(--font-body);
+            font-size: 0.8rem; font-weight: 500;
+            padding: 6px 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+            border: 1px solid transparent;
+        }
+
+        .topbar-btn.logout {
+            color: #FFAAAA;
+            background: rgba(255,80,80,0.1);
+            border-color: rgba(255,100,100,0.22);
+        }
+
+        .topbar-btn.logout:hover {
+            background: rgba(255,80,80,0.22);
+            color: #FFCCCC;
+        }
+
+        /* ══ SHELL ══ */
+        .shell {
+            display: flex;
+            padding-top: var(--topbar-h);
+            min-height: 100vh;
+        }
+
+        /* ══ SIDEBAR ══ */
+        .sidebar {
+            position: fixed;
+            top: var(--topbar-h);
+            left: 0; bottom: 0;
+            width: var(--sidebar-w);
+            background: rgba(4,10,28,0.80);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.35);
+        }
+
+        .sb-section {
+            padding: 1.125rem 0.75rem 0.375rem;
+        }
+
+        .sb-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.28);
+            padding: 0 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sb-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.65);
+            transition: background 0.15s, color 0.15s;
+            margin-bottom: 2px;
+        }
+
+        .sb-link i {
+            width: 17px;
+            text-align: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .sb-link:hover {
+            background: rgba(255,255,255,0.09);
+            color: #fff;
+        }
+
+        .sb-link.active {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+        }
+
+        .sb-badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .sb-sep {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 0.5rem 1.125rem;
+        }
+
+        .sb-bottom {
+            margin-top: auto;
+            padding: 1rem 0.75rem 1.25rem;
+        }
+
+        .sb-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sb-avatar {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: var(--brand-light);
+            color: var(--brand);
+            font-size: 0.8125rem;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sb-profile-name {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sb-profile-role {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.40);
+            margin-top: 1px;
+        }
+
+        /* ══ MAIN ══ */
+        .main {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            padding: 2rem 2.25rem 3rem;
+            min-width: 0;
+        }
+
+        /* Hero */
+        .hero {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #93C5FD;
+            background: rgba(147,197,253,0.14);
+            border: 1px solid rgba(147,197,253,0.22);
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-sub {
+            font-size: 0.9375rem;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.6;
+        }
+
+        /* Section label */
+        .section-label {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 1rem;
+        }
+
+        /* ── Core Portal Cards (3-up) ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .portal-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: var(--radius);
+            padding: 1.75rem 1.5rem;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.20);
+            transition: box-shadow 0.22s, border-color 0.22s, transform 0.22s, background 0.22s;
+            position: relative; overflow: hidden;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+        }
+
+        .portal-card:hover {
+            box-shadow: 0 10px 32px rgba(0,0,0,0.35);
+            border-color: rgba(255,255,255,0.26);
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-3px);
+        }
+
+        .card-icon-wrap {
+            width: 46px; height: 46px;
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.125rem;
+            margin-bottom: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #fff;
+            margin-bottom: 0.375rem;
+        }
+
+        .card-desc {
+            font-size: 0.8125rem;
+            color: rgba(255,255,255,0.58);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .card-footer {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .open-label { font-size: 0.75rem; font-weight: 600; opacity: 0.72; color: #fff; }
+
+        .arrow-icon {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem;
+            background: rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.8);
+            transition: transform 0.18s, background 0.18s;
+        }
+
+        .portal-card:hover .arrow-icon {
+            transform: translate(2px, -2px);
+            background: rgba(255,255,255,0.22);
+        }
+
+        /* colour themes */
+        .theme-blue  .card-icon-wrap { background: rgba(59,130,246,0.20);  color: #93C5FD; }
+        .theme-blue  .portal-card::before { background: #3B82F6; }
+        .theme-blue  .open-label     { color: #93C5FD; opacity: 1; }
+        .theme-blue  .arrow-icon     { background: rgba(59,130,246,0.20);  color: #93C5FD; }
+
+        .theme-green .card-icon-wrap { background: rgba(16,185,129,0.20);  color: #6EE7B7; }
+        .theme-green .portal-card::before { background: #10B981; }
+        .theme-green .open-label     { color: #6EE7B7; opacity: 1; }
+        .theme-green .arrow-icon     { background: rgba(16,185,129,0.20);  color: #6EE7B7; }
+
+        .theme-amber .card-icon-wrap { background: rgba(251,191,36,0.20);  color: #FCD34D; }
+        .theme-amber .portal-card::before { background: #FBBF24; }
+        .theme-amber .open-label     { color: #FCD34D; opacity: 1; }
+        .theme-amber .arrow-icon     { background: rgba(251,191,36,0.20);  color: #FCD34D; }
+
+        @media (max-width: 1024px) {
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 1.25rem; }
+            .card-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
-<body class="text-white">
+<body>
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto flex justify-between items-center px-10 py-4">
-        <h1 class="text-2xl font-bold tracking-tight">🌱 SeedBridge</h1>
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+    <a href="#" class="topbar-brand">
+        <div class="brand-icon">S</div>
+        <span class="brand-name">SeedBridge</span>
+    </a>
 
-        <div class="flex gap-4 items-center">
-            <span class="bg-white/10 px-4 py-2 rounded-full text-sm border border-white/10">
-                <i class="fas fa-user-circle mr-2 text-blue-400"></i>
-                {{ user.first_name|default:user.username }}
-            </span>
-
-            <a href="/myapp/login_get/"
-               class="bg-red-500/20 hover:bg-red-500/40 text-red-200 px-4 py-2 rounded-full transition text-sm font-medium">
-               <i class="fas fa-sign-out-alt mr-1"></i> Logout
-            </a>
-        </div>
+    <div class="topbar-right">
+        <span class="topbar-user">
+            Welcome, <strong>{{ user.first_name|default:user.username }}</strong>
+        </span>
+        <div class="topbar-sep"></div>
+        <a href="/myapp/login_get/" class="topbar-btn logout">
+            <i class="fas fa-sign-out-alt" style="font-size:11px;"></i>
+            Logout
+        </a>
     </div>
 </header>
 
-<div class="content-wrapper">
-    <div class="max-w-7xl mx-auto px-10 mt-10 mb-10">
-        <h2 class="text-4xl font-bold mb-2">Expert Dashboard</h2>
-        <p class="text-slate-400">Welcome back, {{ user.first_name|default:"Expert" }}. Manage platform activities below.</p>
-    </div>
+<div class="shell">
 
-    <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
 
-        <a href="/myapp/view_ideas/" class="glass rounded-3xl p-6">
-            <i class="fas fa-rocket text-blue-400 text-3xl mb-4"></i>
-            <h3 class="text-xl font-semibold">Startup Ideas</h3>
-            <p class="text-slate-300 text-sm mt-2">Review and analyze startup submissions.</p>
-            <div class="mt-6 text-blue-400 text-sm font-medium">Open Portal →</div>
-        </a>
+        <div class="sb-section">
+            <div class="sb-label">Connect</div>
 
-        <a href="/myapp/view_scheme_get/" class="glass rounded-3xl p-6">
-            <i class="fas fa-hand-holding-usd text-green-400 text-3xl mb-4"></i>
-            <h3 class="text-xl font-semibold">Schemes</h3>
-            <p class="text-slate-300 text-sm mt-2">Manage funding schemes for startups.</p>
-            <div class="mt-6 text-green-400 text-sm font-medium">Open Portal →</div>
-        </a>
+            <a href="/myapp/ExpertViewNotification/" class="sb-link">
+                <i class="fas fa-bell"></i>
+                Notifications
+                <span class="sb-badge">New</span>
+            </a>
+            <a href="/myapp/expertview_startup/" class="sb-link">
+                <i class="fas fa-building"></i>
+                View Startups
+            </a>
+            <a href="/myapp/expertview_Investor/" class="sb-link">
+                <i class="fas fa-user-tie"></i>
+                View Investors
+            </a>
+        </div>
 
-        <a href="/myapp/view_doubt_get/" class="glass rounded-3xl p-6">
-            <i class="fas fa-question-circle text-yellow-400 text-3xl mb-4"></i>
-            <h3 class="text-xl font-semibold">Doubts & Reply</h3>
-            <p class="text-slate-300 text-sm mt-2">Answer startup queries and guide them.</p>
-            <div class="mt-6 text-yellow-400 text-sm font-medium">Open Portal →</div>
-        </a>
+        <div class="sb-bottom">
+            <div class="sb-profile">
+                <div class="sb-avatar">
+                    {{ user.first_name|default:user.username|first|upper }}
+                </div>
+                <div>
+                    <div class="sb-profile-name">{{ user.first_name|default:user.username }}</div>
+                    <div class="sb-profile-role">Expert</div>
+                </div>
+            </div>
+        </div>
 
-        <a href="/myapp/ExpertViewNotification/" class="glass rounded-3xl p-6">
-            <i class="fas fa-bell text-purple-400 text-3xl mb-4"></i>
-            <h3 class="text-xl font-semibold">Notifications</h3>
-            <p class="text-slate-300 text-sm mt-2">Send updates to startups.</p>
-            <div class="mt-6 text-purple-400 text-sm font-medium">Open Portal →</div>
-        </a>
+    </aside>
 
-        <a href="/myapp/expertview_startup/" class="glass rounded-3xl p-6">
-            <i class="fas fa-building text-pink-400 text-3xl mb-4"></i>
-            <h3 class="text-xl font-semibold">View Startup</h3>
-            <p class="text-slate-300 text-sm mt-2">Browse startups and chat with them.</p>
-            <div class="mt-6 text-pink-400 text-sm font-medium">Open Portal →</div>
-        </a>
+    <!-- ══ MAIN ══ -->
+    <main class="main">
 
-        <a href="/myapp/expertview_Investor/" class="glass rounded-3xl p-6">
-            <i class="fas fa-user-tie text-red-400 text-3xl mb-4"></i>
-            <h3 class="text-xl font-semibold">View Investor</h3>
-            <p class="text-slate-300 text-sm mt-2">Explore investor profiles and connect.</p>
-            <div class="mt-6 text-red-400 text-sm font-medium">Open Portal →</div>
-        </a>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="eyebrow">
+                <i class="fas fa-shield-alt" style="font-size:9px;"></i>
+                Expert Dashboard
+            </div>
+            <h1 class="hero-title">Welcome back, {{ user.first_name|default:"Expert" }}.</h1>
+            <p class="hero-sub">Manage platform activities, review startups, and connect with investors.</p>
+        </section>
 
-    </div>
+        <!-- Core Portals -->
+        <div class="section-label">Core Portals</div>
+        <div class="card-grid">
+
+            <a href="/myapp/view_ideas/" class="portal-card theme-blue">
+                <div class="card-icon-wrap"><i class="fas fa-rocket"></i></div>
+                <div class="card-title">Startup Ideas</div>
+                <div class="card-desc">Review and analyze startup submissions from the community.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+            <a href="/myapp/view_scheme_get/" class="portal-card theme-green">
+                <div class="card-icon-wrap"><i class="fas fa-hand-holding-usd"></i></div>
+                <div class="card-title">Schemes</div>
+                <div class="card-desc">Manage and publish funding schemes available to startups.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+            <a href="/myapp/view_doubt_get/" class="portal-card theme-amber">
+                <div class="card-icon-wrap"><i class="fas fa-comments"></i></div>
+                <div class="card-title">Doubts &amp; Reply</div>
+                <div class="card-desc">Answer startup queries and provide expert-level guidance.</div>
+                <div class="card-footer">
+                    <span class="open-label">Open Portal</span>
+                    <span class="arrow-icon"><i class="fas fa-arrow-up-right"></i></span>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
 </div>
 
 </body>

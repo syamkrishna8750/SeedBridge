@@ -43,10 +43,10 @@
 </head>
 
 <body class="antialiased min-h-screen text-slate-200">
-
 <!-- NAVBAR -->
 <nav class="bg-white/10 backdrop-blur-xl border-b border-white/10 px-8 py-4 sticky top-0 z-50 shadow-2xl">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
+
         <div class="flex items-center space-x-2">
             <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
                 <span class="text-white font-bold text-xl">S</span>
@@ -56,13 +56,24 @@
             </h1>
         </div>
 
-        <div class="hidden md:flex space-x-6 text-xs font-bold uppercase text-slate-400">
-            <a href="#">Directory</a>
-            <a href="#">Portfolio</a>
-            <a href="/myapp/viewfeedback/" class="bg-white/10 px-4 py-2 rounded-lg">System Stats</a>
-        </div>
+        <!-- BACK BUTTON -->
+        <button onclick="goBack()"
+            class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+            ← Back
+        </button>
+
     </div>
 </nav>
+
+<script>
+function goBack() {
+    if (document.referrer !== "") {
+        window.history.back();
+    } else {
+        window.location.href = "/myapp/home/"; // change if needed
+    }
+}
+</script>
 
 <!-- HEADER -->
 <main class="max-w-7xl mx-auto px-6 py-16">

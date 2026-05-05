@@ -3,35 +3,68 @@
 <head>
 <title>Send Investment Request</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* Glass Effect */
+.glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+</style>
 </head>
 
-<body class="bg-slate-900 flex justify-center items-center min-h-screen">
+<body class="flex justify-center items-center min-h-screen">
 
-<div class="bg-white p-10 rounded-2xl shadow-xl w-full max-w-lg">
+<div class="glass-card p-10 rounded-3xl w-full max-w-lg text-white">
 
-<h2 class="text-2xl font-bold mb-6 text-center">Send Investment Request</h2>
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Send Investment Request</h2>
+
+        <!-- BACK BUTTON -->
+        <button onclick="history.back()"
+            class="text-sm bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg font-medium transition">
+            ← Back
+        </button>
+    </div>
+
+    <p class="text-sm text-gray-200 mb-6">
+        Submit your proposal to investors with clear and professional details.
+    </p>
 
 <form method="post" action="/myapp/send_requestpost/{{id}}" enctype="multipart/form-data">
 
 {% csrf_token %}
 
-<div class="mb-4">
-<label class="block text-sm font-semibold mb-1">Title</label>
-<input type="text" name="title" required class="w-full border p-2 rounded-lg">
+<div class="mb-5">
+<label class="block text-sm font-semibold mb-2">Title</label>
+<input type="text" name="title" required
+class="w-full p-3 rounded-xl bg-white/20 border border-white/30 placeholder-gray-300 text-white focus:outline-none focus:ring-2 focus:ring-blue-400">
 </div>
 
-<div class="mb-4">
-<label class="block text-sm font-semibold mb-1">Details</label>
-<textarea name="details" rows="4" required class="w-full border p-2 rounded-lg"></textarea>
+<div class="mb-5">
+<label class="block text-sm font-semibold mb-2">Details</label>
+<textarea name="details" rows="4" required
+class="w-full p-3 rounded-xl bg-white/20 border border-white/30 placeholder-gray-300 text-white focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
 </div>
 
 <div class="mb-6">
-<label class="block text-sm font-semibold mb-1">Proposal File</label>
-<input type="file" name="file" required class="w-full">
+<label class="block text-sm font-semibold mb-2">Proposal File</label>
+<input type="file" name="file" required
+class="w-full text-sm text-gray-200">
 </div>
 
-<button class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-500">
-Send Request
+<button class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg">
+    Send Request →
 </button>
 
 </form>
